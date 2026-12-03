@@ -127,15 +127,22 @@
       gap: 8px;
       margin-top: 20px;
     }
-    .works-menu { text-align: right; }
+    .works-menu { position: relative; text-align: right; }
     .works-toggle { min-height: 32px; }
+    .works-menu.is-open .works-toggle { opacity: 0; }
     .works-list {
       list-style: none;
-      margin: 23px 0 0;
+      margin: 0;
       padding: 0;
       display: grid;
       gap: 5px;
       font-family: Georgia, "Times New Roman", serif;
+    }
+    .works-menu.is-open .works-list {
+      position: absolute;
+      top: 0;
+      right: 0;
+      min-width: max-content;
     }
     .about-panel, .contact-panel {
       position: fixed;
@@ -185,7 +192,7 @@
       .menu-toggle { gap: 9px; }
       .menu-square, .menu-circle { width: 22px; height: 22px; }
       .menu-links { margin-top: 14px; }
-      .works-list { margin-top: 18px; gap: 3px; }
+      .works-list { gap: 3px; }
       .about-copy, .contact-copy { font-size: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -205,7 +212,7 @@
     <div class="page" id="page">
       <nav class="site-menu" aria-label="Studio navigation">
         <div>
-          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open studio menu" aria-expanded="false" aria-controls="menuLinks worksList">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open studio menu" aria-expanded="false" aria-controls="menuLinks">
             <span class="menu-square" aria-hidden="true"></span>
             <span class="menu-circle" aria-hidden="true"></span>
           </button>
@@ -215,7 +222,7 @@
           </div>
         </div>
         <div class="works-menu">
-          <button class="works-toggle" id="worksToggle" type="button" aria-expanded="false" aria-controls="menuLinks worksList">Selected Works</button>
+          <button class="works-toggle" id="worksToggle" type="button" aria-expanded="false" aria-controls="worksList">Selected Works</button>
           <ul class="works-list" id="worksList" hidden>
             <li>Bendix</li>
             <li>Apex</li>
@@ -224,6 +231,7 @@
             <li>The Lark</li>
             <li>Neptune</li>
             <li>Crown Works</li>
+            <li>Fragments</li>
           </ul>
         </div>
       </nav>
@@ -293,6 +301,7 @@
     const worksToggle = document.getElementById("worksToggle");
     const menuLinks = document.getElementById("menuLinks");
     const worksList = document.getElementById("worksList");
+    const worksMenu = worksToggle.parentElement;
     const aboutPanel = document.getElementById("aboutPanel");
     const contactPanel = document.getElementById("contactPanel");
     const cursorDot = document.getElementById("cursorDot");
@@ -301,13 +310,33 @@
     const toggleMenu = () => {
       const expanded = menuToggle.getAttribute("aria-expanded") !== "true";
       menuToggle.setAttribute("aria-expanded", String(expanded));
-      worksToggle.setAttribute("aria-expanded", String(expanded));
       menuToggle.setAttribute("aria-label", expanded ? "Close studio menu" : "Open studio menu");
       menuLinks.hidden = !expanded;
-      worksList.hidden = !expanded;
     };
     menuToggle.addEventListener("click", toggleMenu);
-    worksToggle.addEventListener("click", toggleMenu);
+    const setWorksOpen = (expanded) => {
+      worksToggle.setAttribute("aria-expanded", String(expanded));
+      worksMenu.classList.toggle("is-open", expanded);
+      worksList.hidden = !expanded;
+    };
+    worksToggle.addEventListener("click", () => {
+      setWorksOpen(worksToggle.getAttribute("aria-expanded") !== "true");
+    });
+    worksMenu.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") setWorksOpen(true);
+    });
+    worksMenu.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") setWorksOpen(false);
+    });
+    worksToggle.addEventListener("focus", () => {
+      if (worksToggle.matches(":focus-visible")) setWorksOpen(true);
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!worksMenu.contains(event.target)) setWorksOpen(false);
+    });
+    worksMenu.addEventListener("focusout", (event) => {
+      if (!worksMenu.contains(event.relatedTarget)) setWorksOpen(false);
+    });
 
     const openPanel = (panel, opener) => {
       panelOpener = opener;
@@ -327,6 +356,7 @@
     document.addEventListener("keydown", (event) => {
       const panel = [aboutPanel, contactPanel].find((item) => !item.hidden);
       if (event.key === "Escape") {
+        setWorksOpen(false);
         if (panel) closePanels();
         else if (!menuLinks.hidden) toggleMenu();
       }
