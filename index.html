@@ -136,7 +136,11 @@
       padding: 0;
       display: grid;
       gap: 5px;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    .works-fragments {
+      margin-top: 52px;
+      font-family: Baskerville, "Baskerville Old Face", "Times New Roman", serif;
     }
     .works-menu.is-open .works-list {
       position: absolute;
@@ -231,7 +235,7 @@
             <li>The Lark</li>
             <li>Neptune</li>
             <li>Crown Works</li>
-            <li>Fragments</li>
+            <li class="works-fragments">Fragments</li>
           </ul>
         </div>
       </nav>
@@ -321,15 +325,6 @@
     };
     worksToggle.addEventListener("click", () => {
       setWorksOpen(worksToggle.getAttribute("aria-expanded") !== "true");
-    });
-    worksMenu.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") setWorksOpen(true);
-    });
-    worksMenu.addEventListener("pointerleave", (event) => {
-      if (event.pointerType === "mouse") setWorksOpen(false);
-    });
-    worksToggle.addEventListener("focus", () => {
-      if (worksToggle.matches(":focus-visible")) setWorksOpen(true);
     });
     document.addEventListener("pointerdown", (event) => {
       if (!worksMenu.contains(event.target)) setWorksOpen(false);
