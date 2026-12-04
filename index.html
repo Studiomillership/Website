@@ -224,6 +224,14 @@
     }
     .about-copy p { margin: 0 0 1.35em; }
     .contact-copy p { margin: 0 0 2em; }
+    .contact-panel { display: flex; flex-direction: column; }
+    .contact-panel .panel-close { flex-shrink: 0; }
+    .contact-copy {
+      display: flex;
+      flex-direction: column;
+      flex: 1 0 auto;
+    }
+    .contact-copy .contact-enquiry { margin: auto 0 0; }
     @media (hover: hover) and (pointer: fine) {
       body, a, button, .landing { cursor: none; }
       .cursor-dot {
@@ -508,7 +516,7 @@
           <p>
             <a href="https://www.instagram.com/studiomillership/" target="_blank" rel="noreferrer">@studiomillership</a>
           </p>
-          <p>
+          <p class="contact-enquiry">
             If you have a project you&rsquo;d like to discuss, or any other enquiries, please get in touch.
           </p>
         </div>
@@ -666,14 +674,4 @@
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         enterSite();
-      }
-    });
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      window.addEventListener("mousemove", (event) => {
-        cursorDot.style.left = event.clientX + "px";
-        cursorDot.style.top = event.clientY + "px";
-      });
-    }
-  </script>
-</body>
-</html>
+  
