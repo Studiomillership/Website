@@ -259,12 +259,13 @@
         pointer-events: none;
         transform: translate(-50%, -50%);
       }
-      body.has-entered:not(.is-panel-open) .cursor-dot {
+      body:not(.is-panel-open) .cursor-dot {
         width: var(--cursor-size, 27px);
         height: var(--cursor-size, 27px);
         border-radius: 0;
         clip-path: polygon(0 0, 100% 0, 50% 100%);
       }
+      body:not(.has-entered) .cursor-dot { left: 50%; top: 80%; }
       body.has-entered:not(.is-panel-open) .cursor-dot[data-direction="up"] {
         clip-path: polygon(50% 0, 100% 100%, 0 100%);
       }
@@ -727,10 +728,10 @@
       const firstImageSection = document.querySelector(".image-layout-home");
       const updateCursorDirection = () => {
         const hoveredElement = document.elementFromPoint(cursorX, cursorY);
-        cursorDot.classList.toggle("is-clickable", Boolean(hoveredElement?.closest('a[href], button:not(:disabled), [role="button"], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary')));
+        cursorDot.classList.toggle("is-clickable", Boolean(hoveredElement?.closest('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary')));
         const firstSection = firstImageSection.getBoundingClientRect();
         const showingFirstImage = firstSection.top <= 1 && firstSection.bottom > 0;
-        cursorDot.dataset.direction = showingFirstImage || cursorY >= window.innerHeight / 2 ? "down" : "up";
+        cursorDot.dataset.direction = !document.body.classList.contains("has-entered") || showingFirstImage || cursorY >= window.innerHeight / 2 ? "down" : "up";
         cursorDot.style.setProperty("--cursor-size", document.querySelector(".menu-square").getBoundingClientRect().width + "px");
       };
       window.addEventListener("mousemove", (event) => {
@@ -742,8 +743,5 @@
       });
       window.addEventListener("scroll", updateCursorDirection, { passive: true });
       window.addEventListener("resize", updateCursorDirection);
-      new MutationObserver(updateCursorDirection).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    }
-  </script>
-</body>
-</html>
+      document.addEventListener("click", (event) => {
+        if (!do
