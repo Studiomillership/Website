@@ -212,9 +212,11 @@
       background: var(--paper);
     }
     .panel-close {
+      position: absolute;
+      top: var(--page-edge-y);
+      right: var(--page-edge-x);
       display: block;
-      margin-left: auto;
-      margin-bottom: 28px;
+      margin: 0;
       min-height: 32px;
     }
     .about-copy, .contact-copy {
@@ -226,7 +228,11 @@
     .contact-copy p { margin: 0 0 2em; }
     .about-panel, .contact-panel { display: flex; flex-direction: column; }
     .panel-close { flex-shrink: 0; }
-    .about-copy, .contact-copy { flex-shrink: 0; overflow-wrap: anywhere; }
+    .about-copy, .contact-copy {
+      flex-shrink: 0;
+      width: calc(100% - 90px);
+      overflow-wrap: anywhere;
+    }
     .contact-copy .contact-enquiry { margin-bottom: 1.5em; }
     .panel-social {
       display: flex;
