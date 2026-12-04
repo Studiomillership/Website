@@ -179,7 +179,7 @@
       margin-top: 20px;
     }
     .works-menu { position: relative; text-align: right; }
-    .works-toggle { min-height: 32px; }
+    .works-toggle { min-height: 32px; font-size: 28px; }
     .works-list {
       list-style: none;
       margin: 0;
@@ -318,7 +318,7 @@
       .menu-square, .menu-circle { width: 22px; height: 22px; }
       .menu-links { margin-top: 14px; }
       .works-list { gap: 3px; }
-      .about-copy, .contact-copy, .panel-social { font-size: 22px; }
+      .about-copy, .contact-copy, .panel-social, .works-toggle { font-size: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .landing { transition: none; }
@@ -347,7 +347,7 @@
           </div>
         </div>
         <div class="works-menu">
-          <button class="works-toggle" id="worksToggle" type="button" aria-expanded="false" aria-controls="worksList">Selected Works</button>
+          <button class="works-toggle" id="worksToggle" type="button" aria-expanded="false" aria-controls="worksList">Works</button>
           <ul class="works-list" id="worksList" hidden>
             <li><a href="bendix.html">Bendix</a></li>
             <li>Apex</li>
