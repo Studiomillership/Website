@@ -326,8 +326,7 @@
     .project-stage { position: relative; height: 100svh; }
     .project-slideshow { position: absolute; left: 50%; top: 9.6859%; width: min(35.5714vw, 65.175svh); height: 81.1518%; transform: translateX(-50%); }
     .project-slideshow img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .home-return { position: fixed; left: var(--page-edge-x); bottom: var(--page-edge-y); width: 44px; height: 44px; display: flex; align-items: flex-end; z-index: 5; }
-    .home-return::before { content: ""; display: block; width: 27px; height: 27px; background: var(--ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    .project-links { position: fixed; left: var(--page-edge-x); bottom: var(--page-edge-y); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; z-index: 5; font-size: 16px; line-height: 1.45; }
     .slide-control { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; }
     .slide-previous { left: 0; }
     .slide-next { right: 0; }
@@ -374,7 +373,10 @@
         </div>
       </nav>
       <main aria-label="Bendix project images" class="project-stage">
-        <a class="home-return" href="index.html#work" aria-label="Back to homepage" title="Back to homepage"></a>
+        <nav class="project-links" aria-label="Project navigation">
+          <button id="projectTextButton" type="button" aria-controls="projectTextPanel" aria-haspopup="dialog">Text</button>
+          <a href="index.html#work">Home</a>
+        </nav>
         <div class="project-slideshow" aria-roledescription="carousel" aria-label="Bendix slideshow">
           <img id="projectImage" src="assets/01_1_SM_BN_A.jpg" alt="Bendix, Manchester, image 1 of 4" decoding="async" fetchpriority="high">
           <button class="slide-control slide-previous" id="previousSlide" type="button" aria-label="Previous image"></button>
@@ -382,6 +384,13 @@
           <span class="visually-hidden" id="slideStatus" role="status" aria-live="polite">Image 1 of 4</span>
         </div>
       </main>
+
+      <section class="about-panel" id="projectTextPanel" aria-label="About Bendix" role="dialog" aria-modal="true" data-lenis-prevent hidden>
+        <button class="panel-close" type="button">Close</button>
+        <div class="about-copy">
+          <p>Bendix, Manchester</p>
+        </div>
+      </section>
 
       <section class="about-panel" id="aboutPanel" aria-label="About Studio Millership" role="dialog" aria-modal="true" data-lenis-prevent hidden>
         <button class="panel-close" type="button">Close</button>
@@ -441,6 +450,8 @@
     const worksMenu = worksToggle.parentElement;
     const aboutPanel = document.getElementById("aboutPanel");
     const contactPanel = document.getElementById("contactPanel");
+    const projectTextPanel = document.getElementById("projectTextPanel");
+    const panels = [aboutPanel, contactPanel, projectTextPanel];
     const cursorDot = document.getElementById("cursorDot");
     let panelOpener = null;
     let smoothScroll = null;
@@ -455,7 +466,7 @@
         smoothWheel: true,
         syncTouch: false
       });
-      if (!landing.classList.contains("is-hidden") || !aboutPanel.hidden || !contactPanel.hidden) {
+      if (!landing.classList.contains("is-hidden") || panels.some((panel) => !panel.hidden)) {
         smoothScroll.stop();
       }
     };
@@ -504,8 +515,7 @@
       panel.querySelector(".panel-close").focus();
     };
     const closePanels = () => {
-      aboutPanel.hidden = true;
-      contactPanel.hidden = true;
+      panels.forEach((panel) => { panel.hidden = true; });
       document.body.classList.remove("is-panel-open");
       document.querySelector("main").inert = false;
       document.querySelector(".site-menu").inert = false;
@@ -514,9 +524,10 @@
     };
     document.getElementById("aboutButton").addEventListener("click", (event) => openPanel(aboutPanel, event.currentTarget));
     document.getElementById("contactButton").addEventListener("click", (event) => openPanel(contactPanel, event.currentTarget));
+    document.getElementById("projectTextButton").addEventListener("click", (event) => openPanel(projectTextPanel, event.currentTarget));
     document.querySelectorAll(".panel-close").forEach((button) => button.addEventListener("click", closePanels));
     document.addEventListener("keydown", (event) => {
-      const panel = [aboutPanel, contactPanel].find((item) => !item.hidden);
+      const panel = panels.find((item) => !item.hidden);
       if (event.key === "Escape") {
         setWorksOpen(false);
         if (panel) closePanels();
@@ -596,7 +607,7 @@
     document.getElementById("previousSlide").addEventListener("click", () => changeProjectSlide(-1));
     document.getElementById("nextSlide").addEventListener("click", () => changeProjectSlide(1));
     document.addEventListener("keydown", (event) => {
-      if (!aboutPanel.hidden || !contactPanel.hidden) return;
+      if (panels.some((panel) => !panel.hidden)) return;
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         changeProjectSlide(event.key === "ArrowLeft" ? -1 : 1);
