@@ -330,6 +330,7 @@
     .project-slideshow.is-landscape img { object-fit: contain; }
     .project-links { position: fixed; left: var(--page-edge-x); bottom: var(--page-edge-y); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; z-index: 5; font-size: 16px; line-height: 1.45; }
     .slide-control { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; }
+    .project-slideshow { touch-action: pan-y pinch-zoom; }
     .project-counter { position: fixed; right: var(--page-edge-x); bottom: var(--page-edge-y); margin: 0; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; z-index: 5; }
     .slide-previous { left: 0; }
     .slide-next { right: 0; }
@@ -662,6 +663,30 @@
     };
     updateProjectCounter();
     prepareNeighbours();
+    const slideshow = projectImage.parentElement;
+    let touchStart = null;
+    let suppressSlideClickUntil = 0;
+    slideshow.addEventListener("touchstart", (event) => {
+      touchStart = event.touches.length === 1
+        ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+        : null;
+    }, { passive: true });
+    slideshow.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
+    slideshow.addEventListener("touchend", (event) => {
+      if (!touchStart || event.touches.length || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - touchStart.x;
+      const dy = event.changedTouches[0].clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.3) return;
+      suppressSlideClickUntil = performance.now() + 500;
+      changeProjectSlide(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    slideshow.addEventListener("click", (event) => {
+      if (performance.now() < suppressSlideClickUntil) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
     document.getElementById("previousSlide").addEventListener("click", () => changeProjectSlide(-1));
     document.getElementById("nextSlide").addEventListener("click", () => changeProjectSlide(1));
     document.addEventListener("keydown", (event) => {
