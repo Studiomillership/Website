@@ -224,14 +224,20 @@
     }
     .about-copy p { margin: 0 0 1.35em; }
     .contact-copy p { margin: 0 0 2em; }
-    .contact-panel { display: flex; flex-direction: column; }
-    .contact-panel .panel-close { flex-shrink: 0; }
-    .contact-copy {
+    .about-panel, .contact-panel { display: flex; flex-direction: column; }
+    .panel-close { flex-shrink: 0; }
+    .about-copy, .contact-copy { flex-shrink: 0; overflow-wrap: anywhere; }
+    .contact-copy .contact-enquiry { margin-bottom: 1.5em; }
+    .panel-social {
       display: flex;
       flex-direction: column;
-      flex: 1 0 auto;
+      align-items: flex-start;
+      flex-shrink: 0;
+      margin-top: auto;
+      padding-top: 48px;
+      font-size: 28px;
+      line-height: 1.2;
     }
-    .contact-copy .contact-enquiry { margin: auto 0 0; }
     @media (hover: hover) and (pointer: fine) {
       body, a, button, .landing { cursor: none; }
       .cursor-dot {
@@ -306,7 +312,7 @@
       .menu-square, .menu-circle { width: 22px; height: 22px; }
       .menu-links { margin-top: 14px; }
       .works-list { gap: 3px; }
-      .about-copy, .contact-copy { font-size: 22px; }
+      .about-copy, .contact-copy, .panel-social { font-size: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .landing { transition: none; }
@@ -497,11 +503,18 @@
             We layer atmosphere, texture and theatrical detail into every project, favouring depth and emotional connection over convention. Each space is considered, expressive and distinctly unordinary.
           </p>
         </div>
+        <nav class="panel-social" aria-label="Studio social links">
+          <a href="https://uk.linkedin.com/company/studio-millership" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/studiomillership/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </nav>
       </section>
 
       <section class="contact-panel" id="contactPanel" aria-label="Contact Studio Millership" role="dialog" aria-modal="true" data-lenis-prevent hidden>
         <button class="panel-close" type="button">Close</button>
         <div class="contact-copy">
+          <p class="contact-enquiry">
+            If you have a project you&rsquo;d like to discuss, or any other enquiries, please get in touch.
+          </p>
           <p>
             Studio Millership<br>
             42 Theobalds Road<br>
@@ -517,13 +530,11 @@
             <a href="mailto:hello@studiomillership.com">hello@studiomillership.com</a>
           </p>
 
-          <p>
-            <a href="https://www.instagram.com/studiomillership/" target="_blank" rel="noreferrer">@studiomillership</a>
-          </p>
-          <p class="contact-enquiry">
-            If you have a project you&rsquo;d like to discuss, or any other enquiries, please get in touch.
-          </p>
         </div>
+        <nav class="panel-social" aria-label="Studio social links">
+          <a href="https://uk.linkedin.com/company/studio-millership" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/studiomillership/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </nav>
       </section>
     </div>
   </div>
