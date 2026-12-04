@@ -259,6 +259,15 @@
         pointer-events: none;
         transform: translate(-50%, -50%);
       }
+      body.has-entered:not(.is-panel-open) .cursor-dot {
+        width: var(--cursor-size, 27px);
+        height: var(--cursor-size, 27px);
+        border-radius: 0;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+      }
+      body.has-entered:not(.is-panel-open) .cursor-dot[data-direction="up"] {
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
     }
     @media (max-width: 760px) {
       :root {
@@ -707,10 +716,23 @@
       }
     });
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let cursorY = 0;
+      const firstImageSection = document.querySelector(".image-layout-home");
+      const updateCursorDirection = () => {
+        const firstSection = firstImageSection.getBoundingClientRect();
+        const showingFirstImage = firstSection.top <= 1 && firstSection.bottom > 0;
+        cursorDot.dataset.direction = showingFirstImage || cursorY >= window.innerHeight / 2 ? "down" : "up";
+        cursorDot.style.setProperty("--cursor-size", document.querySelector(".menu-square").getBoundingClientRect().width + "px");
+      };
       window.addEventListener("mousemove", (event) => {
+        cursorY = event.clientY;
         cursorDot.style.left = event.clientX + "px";
         cursorDot.style.top = event.clientY + "px";
+        updateCursorDirection();
       });
+      window.addEventListener("scroll", updateCursorDirection, { passive: true });
+      window.addEventListener("resize", updateCursorDirection);
+      new MutationObserver(updateCursorDirection).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     }
   </script>
 </body>
