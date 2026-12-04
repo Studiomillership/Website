@@ -42,6 +42,10 @@
 
     * { box-sizing: border-box; }
     html, body { min-height: 100%; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: clip; }
+    .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
     body {
       margin: 0;
       overflow: hidden;
@@ -344,7 +348,7 @@
         </section>
       </main>
 
-      <section class="about-panel" id="aboutPanel" aria-label="About Studio Millership" role="dialog" aria-modal="true" hidden>
+      <section class="about-panel" id="aboutPanel" aria-label="About Studio Millership" role="dialog" aria-modal="true" data-lenis-prevent hidden>
         <button class="panel-close" type="button">Close</button>
         <div class="about-copy">
           <p>
@@ -373,7 +377,7 @@
         </div>
       </section>
 
-      <section class="contact-panel" id="contactPanel" aria-label="Contact Studio Millership" role="dialog" aria-modal="true" hidden>
+      <section class="contact-panel" id="contactPanel" aria-label="Contact Studio Millership" role="dialog" aria-modal="true" data-lenis-prevent hidden>
         <button class="panel-close" type="button">Close</button>
         <div class="contact-copy">
           <p>
@@ -399,6 +403,7 @@
     </div>
   </div>
 
+  <script id="smoothScrollLibrary" async src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
   <script>
     const landing = document.getElementById("landing");
     const page = document.getElementById("page");
@@ -411,6 +416,25 @@
     const contactPanel = document.getElementById("contactPanel");
     const cursorDot = document.getElementById("cursorDot");
     let panelOpener = null;
+    let smoothScroll = null;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const initialiseSmoothScroll = () => {
+      smoothScroll?.destroy();
+      smoothScroll = null;
+      if (reducedMotion.matches || !window.Lenis) return;
+      smoothScroll = new Lenis({
+        autoRaf: true,
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false
+      });
+      if (!landing.classList.contains("is-hidden") || !aboutPanel.hidden || !contactPanel.hidden) {
+        smoothScroll.stop();
+      }
+    };
+    document.getElementById("smoothScrollLibrary").addEventListener("load", initialiseSmoothScroll);
+    reducedMotion.addEventListener("change", initialiseSmoothScroll);
+    initialiseSmoothScroll();
 
     const toggleMenu = () => {
       const expanded = menuToggle.getAttribute("aria-expanded") !== "true";
@@ -435,6 +459,7 @@
     });
 
     const openPanel = (panel, opener) => {
+      smoothScroll?.stop();
       panelOpener = opener;
       panel.hidden = false;
       document.body.classList.add("is-panel-open");
@@ -449,6 +474,7 @@
       document.querySelector("main").inert = false;
       document.querySelector(".site-menu").inert = false;
       panelOpener?.focus();
+      smoothScroll?.start();
     };
     document.getElementById("aboutButton").addEventListener("click", (event) => openPanel(aboutPanel, event.currentTarget));
     document.getElementById("contactButton").addEventListener("click", (event) => openPanel(contactPanel, event.currentTarget));
@@ -481,6 +507,8 @@
       landing.inert = true;
       page.inert = false;
       document.body.classList.add("has-entered");
+      smoothScroll?.resize();
+      smoothScroll?.start();
       menuToggle.focus({ preventScroll: true });
     };
     landing.addEventListener("click", enterSite);
