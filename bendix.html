@@ -330,6 +330,7 @@
     .project-slideshow.is-landscape img { object-fit: contain; }
     .project-links { position: fixed; left: var(--page-edge-x); bottom: var(--page-edge-y); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; z-index: 5; font-size: 16px; line-height: 1.45; }
     .slide-control { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; }
+    .project-counter { position: fixed; right: var(--page-edge-x); bottom: var(--page-edge-y); margin: 0; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; z-index: 5; }
     .slide-previous { left: 0; }
     .slide-next { right: 0; }
     .slide-control:focus-visible { outline-offset: -4px; }
@@ -380,6 +381,7 @@
           <button id="projectTextButton" type="button" aria-controls="projectTextPanel" aria-haspopup="dialog">Text</button>
           <a href="index.html#work">Home</a>
         </nav>
+        <p class="project-counter" id="projectCounter" aria-hidden="true"></p>
         <div class="project-slideshow" aria-roledescription="carousel" aria-label="Bendix slideshow">
           <img id="projectImage" src="assets/bendix/01_1_SM_BN_A.jpg" alt="Bendix, Manchester, image 1 of 13" decoding="async" fetchpriority="high">
           <button class="slide-control slide-previous" id="previousSlide" type="button" aria-label="Previous image"></button>
@@ -614,13 +616,18 @@
     ];
     let projectSlideIndex = 0;
     const projectImage = document.getElementById("projectImage");
+    const updateProjectCounter = () => {
+      document.getElementById("projectCounter").textContent = (projectSlideIndex + 1) + "/" + projectSlides.length;
+      document.getElementById("slideStatus").textContent = "Image " + (projectSlideIndex + 1) + " of " + projectSlides.length;
+    };
     const changeProjectSlide = (direction) => {
       projectSlideIndex = (projectSlideIndex + direction + projectSlides.length) % projectSlides.length;
       projectImage.src = projectSlides[projectSlideIndex];
       projectImage.parentElement.classList.toggle("is-landscape", projectSlides[projectSlideIndex].endsWith("_H.jpg"));
       projectImage.alt = "Bendix, Manchester, image " + (projectSlideIndex + 1) + " of " + projectSlides.length;
-      document.getElementById("slideStatus").textContent = "Image " + (projectSlideIndex + 1) + " of " + projectSlides.length;
+      updateProjectCounter();
     };
+    updateProjectCounter();
     document.getElementById("previousSlide").addEventListener("click", () => changeProjectSlide(-1));
     document.getElementById("nextSlide").addEventListener("click", () => changeProjectSlide(1));
     document.addEventListener("keydown", (event) => {
