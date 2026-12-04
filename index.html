@@ -51,6 +51,8 @@
       font-weight: 400;
       -webkit-font-smoothing: antialiased;
     }
+    body.has-entered { overflow-y: auto; }
+    body.has-entered.is-panel-open { overflow: hidden; }
     a, button { color: inherit; font: inherit; }
     a { text-decoration: none; }
     button { border: 0; padding: 0; background: transparent; cursor: pointer; }
@@ -81,11 +83,10 @@
     }
     .page {
       position: relative;
-      height: 100svh;
-      min-height: 420px;
+      min-height: 100svh;
     }
     .stage {
-      height: 100%;
+      height: 100svh;
       display: grid;
       place-items: center;
       padding: var(--page-edge-y) var(--page-edge-x);
@@ -98,8 +99,58 @@
       object-fit: contain;
       min-height: 0;
     }
-    .site-menu {
+    .image-layout {
+      position: relative;
+      min-height: 100svh;
+    }
+    .image-slot {
       position: absolute;
+      margin: 0;
+    }
+    .image-slot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Type positions follow the development PDF. Replace each slot's src below. */
+    .image-type-b {
+      left: 51.8%;
+      top: 12.8svh;
+      width: 32.5%;
+      aspect-ratio: 0.8;
+    }
+    .image-type-c1 {
+      left: 21.2%;
+      top: 42svh;
+      width: 22.7%;
+      aspect-ratio: 0.8;
+    }
+    .image-type-d {
+      left: 21.2%;
+      top: 12.8svh;
+      width: 32.5%;
+      aspect-ratio: 0.8;
+    }
+    .image-type-e1 {
+      left: 61.6%;
+      top: 1.5svh;
+      width: 22.7%;
+      aspect-ratio: 0.735;
+    }
+    .image-type-f, .image-type-g {
+      top: 12.8svh;
+      width: 50%;
+      aspect-ratio: 1.235;
+    }
+    .image-type-f { left: 34.3%; }
+    .image-type-g { left: 21.2%; }
+    @media (min-width: 761px) {
+      .image-layout { min-height: max(100svh, calc(50svh + 28.4vw)); }
+      .image-layout-wide { min-height: max(100svh, calc(25.6svh + 40.5vw)); }
+    }
+    .site-menu {
+      position: fixed;
       inset: var(--page-edge-y) var(--page-edge-x) auto;
       display: flex;
       justify-content: space-between;
@@ -137,13 +188,14 @@
       display: grid;
       gap: 5px;
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 12px;
+      font-size: inherit;
     }
     .works-fragments {
       position: fixed;
       right: var(--page-edge-x);
       bottom: var(--page-edge-y);
       margin: 0;
+      font-size: 15px;
       font-family: Baskerville, "Baskerville Old Face", "Times New Roman", serif;
     }
     .works-menu.is-open .works-list {
@@ -197,6 +249,23 @@
       }
       .stage { padding: 190px 20px 24px; }
       .home-image { width: 100%; height: 100%; }
+      .image-layout {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 36px 0;
+        padding: 48px 20px;
+      }
+      .image-slot {
+        position: static;
+        width: 100%;
+      }
+      .image-type-b { grid-column: 4 / 13; grid-row: 1; }
+      .image-type-c1 { grid-column: 1 / 8; grid-row: 2; }
+      .image-type-d { grid-column: 1 / 10; grid-row: 1; }
+      .image-type-e1 { grid-column: 6 / 13; grid-row: 2; }
+      .image-type-f { grid-column: 2 / 13; }
+      .image-type-g { grid-column: 1 / 12; }
       .menu-toggle { gap: 9px; }
       .menu-square, .menu-circle { width: 22px; height: 22px; }
       .menu-links { margin-top: 14px; }
@@ -243,8 +312,36 @@
           </ul>
         </div>
       </nav>
-      <main class="stage" aria-label="Selected work">
-        <img class="home-image" src="assets/01_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" fetchpriority="high">
+      <main aria-label="Selected work">
+        <section class="stage" data-image-type="A" aria-label="Bendix introduction">
+          <img class="home-image" src="assets/01_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" fetchpriority="high">
+        </section>
+        <section class="image-layout" data-layout="B+C1" aria-label="Bendix details">
+          <figure class="image-slot image-type-b" data-image-type="B">
+            <img src="assets/02_SM_BN.jpg" alt="Bendix, Manchester" loading="lazy" decoding="async">
+          </figure>
+          <figure class="image-slot image-type-c1" data-image-type="C1">
+            <img src="assets/03_SM_BN.jpg" alt="Bendix, Manchester" loading="lazy" decoding="async">
+          </figure>
+        </section>
+        <section class="image-layout" data-layout="D+E1" aria-label="Selected interiors">
+          <figure class="image-slot image-type-d" data-image-type="D">
+            <img src="assets/04_SM_BN.jpg" alt="Bendix, Manchester" loading="lazy" decoding="async">
+          </figure>
+          <figure class="image-slot image-type-e1" data-image-type="E1">
+            <img src="assets/07_SM_MO.jpg" alt="Private home, London" loading="lazy" decoding="async">
+          </figure>
+        </section>
+        <section class="image-layout image-layout-wide" data-layout="F" aria-label="Bendix interior">
+          <figure class="image-slot image-type-f" data-image-type="F">
+            <img src="assets/08_SM_BN.jpg" alt="Bendix, Manchester" loading="lazy" decoding="async">
+          </figure>
+        </section>
+        <section class="image-layout image-layout-wide" data-layout="G" aria-label="Bendix spaces">
+          <figure class="image-slot image-type-g" data-image-type="G">
+            <img src="assets/09_SM_BN.jpg" alt="Bendix, Manchester" loading="lazy" decoding="async">
+          </figure>
+        </section>
       </main>
 
       <section class="about-panel" id="aboutPanel" aria-label="About Studio Millership" role="dialog" aria-modal="true" hidden>
@@ -340,12 +437,16 @@
     const openPanel = (panel, opener) => {
       panelOpener = opener;
       panel.hidden = false;
+      document.body.classList.add("is-panel-open");
+      document.querySelector("main").inert = true;
       document.querySelector(".site-menu").inert = true;
       panel.querySelector(".panel-close").focus();
     };
     const closePanels = () => {
       aboutPanel.hidden = true;
       contactPanel.hidden = true;
+      document.body.classList.remove("is-panel-open");
+      document.querySelector("main").inert = false;
       document.querySelector(".site-menu").inert = false;
       panelOpener?.focus();
     };
@@ -379,6 +480,7 @@
       landing.classList.add("is-hidden");
       landing.inert = true;
       page.inert = false;
+      document.body.classList.add("has-entered");
       menuToggle.focus({ preventScroll: true });
     };
     landing.addEventListener("click", enterSite);
