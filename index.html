@@ -89,26 +89,18 @@
       position: relative;
       min-height: 100svh;
     }
-    .stage {
-      height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: var(--page-edge-y) var(--page-edge-x);
-    }
-    .home-image {
-      display: block;
-      height: 100%;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      min-height: 0;
-    }
+    /* Desktop canvas follows the 1400 x 764 reference grid. */
     .image-layout {
       position: relative;
-      min-height: 100svh;
+      width: 100%;
+      aspect-ratio: 1400 / 764;
     }
     .image-slot {
       position: absolute;
+      left: var(--image-x);
+      top: var(--image-y, 9.6859%);
+      width: var(--image-w);
+      height: var(--image-h, 81.1518%);
       margin: 0;
     }
     .image-slot img {
@@ -117,41 +109,45 @@
       height: 100%;
       object-fit: cover;
     }
-    /* Type positions follow the development PDF. Replace each slot's src below. */
-    .image-type-b {
-      left: 51.8%;
-      top: 12.8svh;
-      width: 32.5%;
-      aspect-ratio: 0.8;
+    .image-type-a { --image-x: 32.2143%; --image-w: 35.5714%; }
+    .image-type-b { --image-x: 12.7143%; --image-w: 35.5714%; }
+    .image-type-c { --image-x: 51.7143%; --image-w: 35.5714%; }
+    .image-type-d1, .image-type-d2, .image-type-d3, .image-type-d4,
+    .image-type-e1, .image-type-e2, .image-type-e3, .image-type-e4 {
+      --image-w: 26.2143%;
+      --image-h: 59.6859%;
     }
-    .image-type-c1 {
-      left: 21.2%;
-      top: 42svh;
-      width: 22.7%;
-      aspect-ratio: 0.8;
+    .image-type-d1, .image-type-d2, .image-type-d3 { --image-x: 12.7143%; }
+    .image-type-e1, .image-type-e2, .image-type-e3 { --image-x: 61.0714%; }
+    .image-type-d1, .image-type-d4, .image-type-e1, .image-type-e4 { --image-y: 20.1571%; }
+    .image-type-d3, .image-type-e3 { --image-y: 31.0209%; }
+    .image-type-d4 { --image-x: 22.1429%; }
+    .image-type-e4 { --image-x: 51.7143%; }
+    .image-type-f { --image-x: 12.7143%; --image-w: 54.7857%; }
+    .image-type-g { --image-x: 32.5%; --image-w: 54.7857%; }
+
+    .image-layout-home {
+      height: 100svh;
+      aspect-ratio: auto;
     }
-    .image-type-d {
-      left: 21.2%;
-      top: 12.8svh;
-      width: 32.5%;
-      aspect-ratio: 0.8;
+    .image-layout-home .image-type-a {
+      left: 50%;
+      width: min(35.5714vw, 65.175svh);
+      transform: translateX(-50%);
     }
-    .image-type-e1 {
-      left: 61.6%;
-      top: 1.5svh;
-      width: 22.7%;
-      aspect-ratio: 0.735;
+    .project-label {
+      position: absolute;
+      left: calc(100% + 1.7143vw);
+      bottom: 0;
+      width: max-content;
+      max-width: 12vw;
+      font-size: 14px;
+      line-height: 1.2;
     }
-    .image-type-f, .image-type-g {
-      top: 12.8svh;
-      width: 50%;
-      aspect-ratio: 1.235;
-    }
-    .image-type-f { left: 34.3%; }
-    .image-type-g { left: 21.2%; }
-    @media (min-width: 761px) {
-      .image-layout { min-height: max(100svh, calc(50svh + 28.4vw)); }
-      .image-layout-wide { min-height: max(100svh, calc(25.6svh + 40.5vw)); }
+    .project-label-left {
+      left: auto;
+      right: calc(100% + 1.7143vw);
+      text-align: right;
     }
     .site-menu {
       position: fixed;
@@ -184,7 +180,6 @@
     }
     .works-menu { position: relative; text-align: right; }
     .works-toggle { min-height: 32px; }
-    .works-menu.is-open .works-toggle { opacity: 0; }
     .works-list {
       list-style: none;
       margin: 0;
@@ -204,7 +199,7 @@
     }
     .works-menu.is-open .works-list {
       position: absolute;
-      top: 0;
+      top: calc(100% + 14px);
       right: 0;
       min-width: max-content;
     }
@@ -251,25 +246,53 @@
         --page-edge-y: max(24px, env(safe-area-inset-top));
         --landing-gap: 20px;
       }
-      .stage { padding: 190px 20px 24px; }
-      .home-image { width: 100%; height: 100%; }
       .image-layout {
-        min-height: auto;
+        aspect-ratio: auto;
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 36px 0;
-        padding: 48px 20px;
+        gap: 48px 0;
+        padding: 64px 20px;
+      }
+      .image-layout-home {
+        height: 100svh;
+        padding-top: 240px;
+        padding-bottom: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       .image-slot {
-        position: static;
+        position: relative;
+        left: auto;
+        top: auto;
         width: 100%;
+        height: auto;
+        aspect-ratio: 0.8032;
+        grid-column: 1 / 11;
       }
-      .image-type-b { grid-column: 4 / 13; grid-row: 1; }
-      .image-type-c1 { grid-column: 1 / 8; grid-row: 2; }
-      .image-type-d { grid-column: 1 / 10; grid-row: 1; }
-      .image-type-e1 { grid-column: 6 / 13; grid-row: 2; }
-      .image-type-f { grid-column: 2 / 13; }
-      .image-type-g { grid-column: 1 / 12; }
+      .image-layout-home .image-type-a {
+        left: auto;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        transform: none;
+        aspect-ratio: auto;
+      }
+      .image-layout-home img { object-fit: contain; }
+      .image-type-a { grid-column: 2 / 12; }
+      .image-type-c { grid-column: 3 / 13; }
+      .image-type-d1, .image-type-d2, .image-type-d3, .image-type-d4 { grid-column: 1 / 9; }
+      .image-type-e1, .image-type-e2, .image-type-e3, .image-type-e4 { grid-column: 5 / 13; }
+      .image-type-f { grid-column: 1 / 12; aspect-ratio: 1.2371; }
+      .image-type-g { grid-column: 2 / 13; aspect-ratio: 1.2371; }
+      .project-label, .project-label-left {
+        left: 0;
+        right: 0;
+        bottom: -24px;
+        max-width: 100%;
+        width: auto;
+        text-align: right;
+      }
       .menu-toggle { gap: 9px; }
       .menu-square, .menu-circle { width: 22px; height: 22px; }
       .menu-links { margin-top: 14px; }
@@ -317,33 +340,80 @@
         </div>
       </nav>
       <main aria-label="Selected work">
-        <section class="stage" data-image-type="A" aria-label="Bendix introduction">
-          <img class="home-image" src="assets/01_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" fetchpriority="high">
+        <section class="image-layout image-layout-home" data-layout="A" aria-label="Selected project images">
+          <figure class="image-slot image-type-a" data-image-type="A">
+            <img src="assets/01_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" fetchpriority="high">
+          </figure>
         </section>
-        <section class="image-layout" data-layout="B+C1" aria-label="Bendix details">
+        <section class="image-layout" data-layout="B" aria-label="Selected project images">
           <figure class="image-slot image-type-b" data-image-type="B">
-            <img src="assets/02_SM_BN.jpg" alt="Bendix, Manchester" loading="lazy" decoding="async">
-          </figure>
-          <figure class="image-slot image-type-c1" data-image-type="C1">
-            <img src="assets/03_SM_BN.jpg" alt="Bendix, Manchester" loading="lazy" decoding="async">
+            <img src="assets/02_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+            <figcaption class="project-label">Bendix</figcaption>
           </figure>
         </section>
-        <section class="image-layout" data-layout="D+E1" aria-label="Selected interiors">
-          <figure class="image-slot image-type-d" data-image-type="D">
-            <img src="assets/04_SM_BN.jpg" alt="Bendix, Manchester" loading="lazy" decoding="async">
+        <section class="image-layout" data-layout="C" aria-label="Selected project images">
+          <figure class="image-slot image-type-c" data-image-type="C">
+            <img src="assets/03_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+            <figcaption class="project-label project-label-left">Bendix</figcaption>
+          </figure>
+        </section>
+        <section class="image-layout" data-layout="D1" aria-label="Selected project images">
+          <figure class="image-slot image-type-d1" data-image-type="D1">
+            <img src="assets/04_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+          </figure>
+        </section>
+        <section class="image-layout" data-layout="D2" aria-label="Selected project images">
+          <figure class="image-slot image-type-d2" data-image-type="D2">
+            <img src="assets/08_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+          </figure>
+        </section>
+        <section class="image-layout" data-layout="D3+C" aria-label="Selected project images">
+          <figure class="image-slot image-type-d3" data-image-type="D3">
+            <img src="assets/04_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+          </figure>
+          <figure class="image-slot image-type-c" data-image-type="C">
+            <img src="assets/01_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+          </figure>
+        </section>
+        <section class="image-layout" data-layout="D4" aria-label="Selected project images">
+          <figure class="image-slot image-type-d4" data-image-type="D4">
+            <img src="assets/03_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+          </figure>
+        </section>
+        <section class="image-layout" data-layout="B+E1" aria-label="Selected project images">
+          <figure class="image-slot image-type-b" data-image-type="B">
+            <img src="assets/01_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
           </figure>
           <figure class="image-slot image-type-e1" data-image-type="E1">
-            <img src="assets/07_SM_MO.jpg" alt="Private home, London" loading="lazy" decoding="async">
+            <img src="assets/04_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
           </figure>
         </section>
-        <section class="image-layout image-layout-wide" data-layout="F" aria-label="Bendix interior">
+        <section class="image-layout" data-layout="B+E2" aria-label="Selected project images">
+          <figure class="image-slot image-type-b" data-image-type="B">
+            <img src="assets/02_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+          </figure>
+          <figure class="image-slot image-type-e2" data-image-type="E2">
+            <img src="assets/03_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+          </figure>
+        </section>
+        <section class="image-layout" data-layout="E3" aria-label="Selected project images">
+          <figure class="image-slot image-type-e3" data-image-type="E3">
+            <img src="assets/04_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+          </figure>
+        </section>
+        <section class="image-layout" data-layout="E4" aria-label="Selected project images">
+          <figure class="image-slot image-type-e4" data-image-type="E4">
+            <img src="assets/08_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
+          </figure>
+        </section>
+        <section class="image-layout" data-layout="F" aria-label="Selected project images">
           <figure class="image-slot image-type-f" data-image-type="F">
-            <img src="assets/08_SM_BN.jpg" alt="Bendix, Manchester" loading="lazy" decoding="async">
+            <img src="assets/09_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
           </figure>
         </section>
-        <section class="image-layout image-layout-wide" data-layout="G" aria-label="Bendix spaces">
+        <section class="image-layout" data-layout="G" aria-label="Selected project images">
           <figure class="image-slot image-type-g" data-image-type="G">
-            <img src="assets/09_SM_BN.jpg" alt="Bendix, Manchester" loading="lazy" decoding="async">
+            <img src="assets/09_SM_BN.jpg" alt="Bendix, Manchester" decoding="async" loading="lazy">
           </figure>
         </section>
       </main>
@@ -442,7 +512,16 @@
       menuToggle.setAttribute("aria-label", expanded ? "Close studio menu" : "Open studio menu");
       menuLinks.hidden = !expanded;
     };
-    menuToggle.addEventListener("click", toggleMenu);
+    menuToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleMenu();
+    });
+    document.getElementById("menuLinks").parentElement.addEventListener("click", (event) => {
+      if (event.target.closest("#menuLinks")) event.stopPropagation();
+    });
+    document.addEventListener("click", () => {
+      if (!menuLinks.hidden) toggleMenu();
+    });
     const setWorksOpen = (expanded) => {
       worksToggle.setAttribute("aria-expanded", String(expanded));
       worksMenu.classList.toggle("is-open", expanded);
