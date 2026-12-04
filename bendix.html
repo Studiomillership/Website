@@ -326,6 +326,8 @@
     .project-stage { position: relative; height: 100svh; }
     .project-slideshow { position: absolute; left: 50%; top: 9.6859%; width: min(35.5714vw, 65.175svh); height: 81.1518%; transform: translateX(-50%); }
     .project-slideshow img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .project-slideshow.is-landscape { top: 50.2618%; width: min(108.2024svh, calc(100vw - 2 * var(--page-edge-x))); height: auto; aspect-ratio: 4 / 3; transform: translate(-50%, -50%); }
+    .project-slideshow.is-landscape img { object-fit: contain; }
     .project-links { position: fixed; left: var(--page-edge-x); bottom: var(--page-edge-y); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; z-index: 5; font-size: 16px; line-height: 1.45; }
     .slide-control { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; }
     .slide-previous { left: 0; }
@@ -334,6 +336,7 @@
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     @media (max-width: 760px) {
       .project-slideshow { top: 50%; width: min(calc((100vw - 40px) * 0.833333), calc((100svh - 148px) * 0.8032)); height: auto; aspect-ratio: 0.8032; transform: translate(-50%, -50%); }
+      .project-slideshow.is-landscape { top: 50%; width: min(calc(100vw - 40px), calc((100svh - 148px) * 4 / 3)); }
     }
   </style>
 </head>
@@ -378,10 +381,10 @@
           <a href="index.html#work">Home</a>
         </nav>
         <div class="project-slideshow" aria-roledescription="carousel" aria-label="Bendix slideshow">
-          <img id="projectImage" src="assets/01_1_SM_BN_A.jpg" alt="Bendix, Manchester, image 1 of 4" decoding="async" fetchpriority="high">
+          <img id="projectImage" src="assets/bendix/01_1_SM_BN_A.jpg" alt="Bendix, Manchester, image 1 of 13" decoding="async" fetchpriority="high">
           <button class="slide-control slide-previous" id="previousSlide" type="button" aria-label="Previous image"></button>
           <button class="slide-control slide-next" id="nextSlide" type="button" aria-label="Next image"></button>
-          <span class="visually-hidden" id="slideStatus" role="status" aria-live="polite">Image 1 of 4</span>
+          <span class="visually-hidden" id="slideStatus" role="status" aria-live="polite">Image 1 of 13</span>
         </div>
       </main>
 
@@ -594,13 +597,27 @@
       }
     });
 
-    // Replace this temporary sequence with the supplied assets/bendix/ filenames.
-    const projectSlides = ["assets/01_1_SM_BN_A.jpg","assets/01_2_SM_BN_B.jpg","assets/01_3_SM_BN_E4.jpg","assets/01_4_SM_BN_G.jpg"];
+    const projectSlides = [
+      "assets/bendix/01_1_SM_BN_A.jpg",
+      "assets/bendix/01_2_SM_BN_A.jpg",
+      "assets/bendix/01_3_SM_BN_A.jpg",
+      "assets/bendix/01_4_SM_BN_A.jpg",
+      "assets/bendix/01_5_SM_BN_A.jpg",
+      "assets/bendix/01_6_SM_BN_H.jpg",
+      "assets/bendix/01_7_SM_BN_A.jpg",
+      "assets/bendix/01_8_SM_BN_A.jpg",
+      "assets/bendix/01_9_SM_BN_A.jpg",
+      "assets/bendix/01_10_SM_BN_A.jpg",
+      "assets/bendix/01_11_SM_BN_A.jpg",
+      "assets/bendix/01_12_SM_BN_A.jpg",
+      "assets/bendix/01_13_SM_BN_A.jpg"
+    ];
     let projectSlideIndex = 0;
     const projectImage = document.getElementById("projectImage");
     const changeProjectSlide = (direction) => {
       projectSlideIndex = (projectSlideIndex + direction + projectSlides.length) % projectSlides.length;
       projectImage.src = projectSlides[projectSlideIndex];
+      projectImage.parentElement.classList.toggle("is-landscape", projectSlides[projectSlideIndex].endsWith("_H.jpg"));
       projectImage.alt = "Bendix, Manchester, image " + (projectSlideIndex + 1) + " of " + projectSlides.length;
       document.getElementById("slideStatus").textContent = "Image " + (projectSlideIndex + 1) + " of " + projectSlides.length;
     };
