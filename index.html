@@ -253,7 +253,7 @@
         --page-edge-x: 20px;
         --page-edge-y: max(24px, env(safe-area-inset-top));
         --landing-gap: 20px;
-        --mobile-image-gap: 48px;
+        --mobile-image-gap: 96px;
       }
       .image-layout {
         aspect-ratio: auto;
@@ -264,7 +264,10 @@
       }
       .image-layout-home {
         height: auto;
+        min-height: 100svh;
+        min-height: 100dvh;
         padding-top: 120px;
+        align-content: center;
       }
       .image-slot {
         position: relative;
