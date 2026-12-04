@@ -68,15 +68,16 @@
     .cursor-dot { display: none; }
     .site { min-height: 100svh; }
     .landing {
-      position: fixed;
-      inset: 0;
+      position: relative;
+      height: 100svh;
       z-index: 20;
       background: var(--paper);
       cursor: pointer;
       overflow: hidden;
-      transition: opacity 900ms ease, visibility 900ms ease;
     }
-    .landing.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .landing.is-hidden { display: none; }
+    body:not(.has-entered) .site-menu { visibility: hidden; }
+    body.is-entering { overflow-y: auto; }
     .landing-logo {
       position: absolute;
       left: var(--landing-gap);
@@ -550,7 +551,7 @@
     const initialiseSmoothScroll = () => {
       smoothScroll?.destroy();
       smoothScroll = null;
-      if (reducedMotion.matches || !window.Lenis) return;
+      if (reducedMotion.matches || !window.Lenis || document.body.classList.contains("is-entering")) return;
       smoothScroll = new Lenis({
         autoRaf: true,
         lerp: 0.1,
@@ -640,14 +641,42 @@
     page.inert = true;
     landing.tabIndex = 0;
     landing.setAttribute("role", "button");
+    let enteringSite = false;
     const enterSite = () => {
-      landing.classList.add("is-hidden");
+      if (enteringSite) return;
+      enteringSite = true;
       landing.inert = true;
-      page.inert = false;
-      document.body.classList.add("has-entered");
-      smoothScroll?.resize();
-      smoothScroll?.start();
-      menuToggle.focus({ preventScroll: true });
+      smoothScroll?.destroy();
+      smoothScroll = null;
+      document.body.classList.add("is-entering");
+      // Native animation also works before the optional scroll library loads.
+      const finishEntry = () => {
+        landing.classList.add("is-hidden");
+        window.scrollTo(0, 0);
+        page.inert = false;
+        document.body.classList.remove("is-entering");
+        document.body.classList.add("has-entered");
+        initialiseSmoothScroll();
+        smoothScroll?.resize();
+        smoothScroll?.scrollTo(0, { immediate: true, force: true });
+        smoothScroll?.start();
+        menuToggle.focus({ preventScroll: true });
+      };
+      if (reducedMotion.matches) {
+        finishEntry();
+        return;
+      }
+      const startedAt = performance.now();
+      const scrollIntoHomepage = (now) => {
+        const progress = Math.min((now - startedAt) / 1200, 1);
+        const eased = progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+        window.scrollTo(0, landing.offsetHeight * eased);
+        if (progress < 1) requestAnimationFrame(scrollIntoHomepage);
+        else finishEntry();
+      };
+      requestAnimationFrame(scrollIntoHomepage);
     };
     landing.addEventListener("click", enterSite);
     landing.addEventListener("keydown", (event) => {
