@@ -674,4 +674,14 @@
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         enterSite();
-  
+      }
+    });
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      window.addEventListener("mousemove", (event) => {
+        cursorDot.style.left = event.clientX + "px";
+        cursorDot.style.top = event.clientY + "px";
+      });
+    }
+  </script>
+</body>
+</html>
