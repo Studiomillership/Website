@@ -360,7 +360,7 @@
           </ul>
         </div>
       </nav>
-      <main aria-label="Selected work">
+      <main id="work" aria-label="Selected work">
         <section class="image-layout image-layout-home" data-layout="A" aria-label="Selected work 1">
           <figure class="image-slot image-type-a" data-image-type="A">
             <img src="assets/01_1_SM_BN_A.jpg" alt="Bendix, Manchester" decoding="async" fetchpriority="high">
@@ -651,6 +651,15 @@
       }
     });
     page.inert = true;
+    if (window.location.hash === "#work") {
+      landing.classList.add("is-hidden");
+      landing.inert = true;
+      page.inert = false;
+      document.body.classList.add("has-entered");
+      window.scrollTo(0, 0);
+      smoothScroll?.resize();
+      smoothScroll?.start();
+    }
     landing.tabIndex = 0;
     landing.setAttribute("role", "button");
     let enteringSite = false;
