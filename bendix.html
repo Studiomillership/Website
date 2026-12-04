@@ -323,17 +323,18 @@
     @media (prefers-reduced-motion: reduce) {
       .landing { transition: none; }
     }
-    .project-stage { min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 9.2svh 20px; }
-    .project-slideshow { position: relative; width: min(35.5714vw, 65.175svh); aspect-ratio: 0.8032; }
-    .project-slideshow img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .project-stage { position: relative; height: 100svh; }
+    .project-slideshow { position: absolute; left: 50%; top: 9.6859%; width: min(35.5714vw, 65.175svh); height: 81.1518%; transform: translateX(-50%); }
+    .project-slideshow img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .home-return { position: fixed; left: var(--page-edge-x); bottom: var(--page-edge-y); width: 44px; height: 44px; display: flex; align-items: flex-end; z-index: 5; }
+    .home-return::before { content: ""; display: block; width: 27px; height: 27px; background: var(--ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
     .slide-control { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; }
     .slide-previous { left: 0; }
     .slide-next { right: 0; }
     .slide-control:focus-visible { outline-offset: -4px; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     @media (max-width: 760px) {
-      .project-stage { min-height: 100svh; padding: 100px 20px 48px; }
-      .project-slideshow { width: min(100%, calc((100svh - 148px) * 0.8032)); }
+      .project-slideshow { top: 50%; width: min(calc((100vw - 40px) * 0.833333), calc((100svh - 148px) * 0.8032)); height: auto; aspect-ratio: 0.8032; transform: translate(-50%, -50%); }
     }
   </style>
 </head>
@@ -373,6 +374,7 @@
         </div>
       </nav>
       <main aria-label="Bendix project images" class="project-stage">
+        <a class="home-return" href="index.html#work" aria-label="Back to homepage" title="Back to homepage"></a>
         <div class="project-slideshow" aria-roledescription="carousel" aria-label="Bendix slideshow">
           <img id="projectImage" src="assets/01_1_SM_BN_A.jpg" alt="Bendix, Manchester, image 1 of 4" decoding="async" fetchpriority="high">
           <button class="slide-control slide-previous" id="previousSlide" type="button" aria-label="Previous image"></button>
