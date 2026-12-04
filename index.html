@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Studio Millership | London Architecture &amp; Interiors</title>
+  <title>Studio Millership | Design &amp; Interiors | London</title>
   <meta name="description" content="Studio Millership is a London architecture and interiors studio working across residential and hospitality projects, from individual homes to larger commercial spaces.">
   <link rel="canonical" href="https://www.studiomillership.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Studio Millership">
-  <meta property="og:title" content="Studio Millership | London Architecture &amp; Interiors">
+  <meta property="og:title" content="Studio Millership | Design &amp; Interiors | London">
   <meta property="og:description" content="Studio Millership is a London architecture and interiors studio working across residential and hospitality projects, from individual homes to larger commercial spaces.">
   <meta property="og:url" content="https://www.studiomillership.com/">
   <meta property="og:image" content="https://www.studiomillership.com/assets/01_1_SM_BN_A.jpg">
@@ -264,8 +264,9 @@
       }
       .image-layout-home {
         height: auto;
-        min-height: 100svh;
-        min-height: 100dvh;
+        /* Reserve the full screen even while Safari's toolbars change height. */
+        min-height: 100vh;
+        min-height: 100lvh;
         padding-top: 120px;
         align-content: center;
       }
