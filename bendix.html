@@ -615,19 +615,53 @@
       "assets/bendix/01_13_SM_BN_A.jpg"
     ];
     let projectSlideIndex = 0;
+    let requestedSlideIndex = 0;
+    let slideRequest = 0;
     const projectImage = document.getElementById("projectImage");
+    // Decode offscreen so the image and its frame can change in the same paint.
+    const decodedSlides = new Map();
+    const prepareSlide = (src) => {
+      if (!decodedSlides.has(src)) {
+        const image = new Image();
+        image.src = src;
+        const ready = image.decode().then(() => image).catch((error) => {
+          decodedSlides.delete(src);
+          throw error;
+        });
+        decodedSlides.set(src, ready);
+      }
+      return decodedSlides.get(src);
+    };
+    const prepareNeighbours = () => {
+      [-1, 1].forEach((direction) => {
+        const index = (projectSlideIndex + direction + projectSlides.length) % projectSlides.length;
+        prepareSlide(projectSlides[index]).catch(() => {});
+      });
+    };
     const updateProjectCounter = () => {
       document.getElementById("projectCounter").textContent = (projectSlideIndex + 1) + "/" + projectSlides.length;
       document.getElementById("slideStatus").textContent = "Image " + (projectSlideIndex + 1) + " of " + projectSlides.length;
     };
-    const changeProjectSlide = (direction) => {
-      projectSlideIndex = (projectSlideIndex + direction + projectSlides.length) % projectSlides.length;
+    const changeProjectSlide = async (direction) => {
+      requestedSlideIndex = (requestedSlideIndex + direction + projectSlides.length) % projectSlides.length;
+      const targetIndex = requestedSlideIndex;
+      const request = ++slideRequest;
+      try {
+        await prepareSlide(projectSlides[targetIndex]);
+      } catch {
+        if (request === slideRequest) requestedSlideIndex = projectSlideIndex;
+        return;
+      }
+      if (request !== slideRequest) return;
+      projectSlideIndex = targetIndex;
       projectImage.src = projectSlides[projectSlideIndex];
       projectImage.parentElement.classList.toggle("is-landscape", projectSlides[projectSlideIndex].endsWith("_H.jpg"));
       projectImage.alt = "Bendix, Manchester, image " + (projectSlideIndex + 1) + " of " + projectSlides.length;
       updateProjectCounter();
+      prepareNeighbours();
     };
     updateProjectCounter();
+    prepareNeighbours();
     document.getElementById("previousSlide").addEventListener("click", () => changeProjectSlide(-1));
     document.getElementById("nextSlide").addEventListener("click", () => changeProjectSlide(1));
     document.addEventListener("keydown", (event) => {
