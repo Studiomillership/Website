@@ -713,4 +713,45 @@
     }, true);
     document.getElementById("previousSlide").addEventListener("click", () => changeProjectSlide(-1));
     document.getElementById("nextSlide").addEventListener("click", () => changeProjectSlide(1));
-    document.addEventListener("keydown", (event
+    document.addEventListener("keydown", (event) => {
+      if (panels.some((panel) => !panel.hidden)) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        changeProjectSlide(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let cursorX = 0;
+      let cursorY = 0;
+      let cursorFrame = 0;
+      const updateProjectCursor = () => {
+        cursorFrame = 0;
+        cursorDot.style.left = cursorX + "px";
+        cursorDot.style.top = cursorY + "px";
+        cursorDot.dataset.direction = cursorX < window.innerWidth / 2 ? "left" : "right";
+        const hovered = document.elementFromPoint(cursorX, cursorY);
+        const clickable = hovered?.closest('a[href], button, input, select, textarea, summary');
+        cursorDot.classList.toggle("is-clickable", Boolean(clickable && !clickable.classList.contains("slide-control")));
+        cursorDot.style.setProperty("--cursor-size", document.querySelector(".menu-square").getBoundingClientRect().width + "px");
+      };
+      const scheduleProjectCursor = () => {
+        if (!cursorFrame) cursorFrame = requestAnimationFrame(updateProjectCursor);
+      };
+      window.addEventListener("mousemove", (event) => {
+        cursorX = event.clientX;
+        cursorY = event.clientY;
+        scheduleProjectCursor();
+      });
+      window.addEventListener("resize", scheduleProjectCursor);
+      new MutationObserver(scheduleProjectCursor).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      document.addEventListener("click", (event) => {
+        if (panels.some((panel) => !panel.hidden)) return;
+        if (event.target.closest('a, button, nav, [role="dialog"]')) return;
+        if (window.getSelection()?.toString()) return;
+        changeProjectSlide(event.clientX < window.innerWidth / 2 ? -1 : 1);
+      });
+    }
+  </script>
+</body>
+</html>
