@@ -261,8 +261,8 @@
         transform: translate(-50%, -50%);
       }
       body:not(.is-panel-open) .cursor-dot {
-        width: var(--cursor-size, 27px);
-        height: var(--cursor-size, 27px);
+        width: calc(var(--cursor-size, 27px) * 0.75);
+        height: calc(var(--cursor-size, 27px) * 0.75);
         border-radius: 0;
         clip-path: polygon(0 0, 100% 0, 50% 100%);
       }
