@@ -385,7 +385,7 @@
         </nav>
         <p class="project-counter" id="projectCounter" aria-hidden="true"></p>
         <div class="project-slideshow" aria-roledescription="carousel" aria-label="Bendix slideshow">
-          <img id="projectImage" src="assets/bendix/01_1_SM_BN_A.jpg" alt="Bendix, Manchester, image 1 of 13" decoding="async" fetchpriority="high">
+          <img id="projectImage" src="assets/bendix/optimized/01_1_SM_BN_A-2000.jpg" srcset="assets/bendix/optimized/01_1_SM_BN_A-960.jpg 1x, assets/bendix/optimized/01_1_SM_BN_A-2000.jpg 2x" alt="Bendix, Manchester, image 1 of 13" decoding="async" fetchpriority="high">
           <button class="slide-control slide-previous" id="previousSlide" type="button" aria-label="Previous image"></button>
           <button class="slide-control slide-next" id="nextSlide" type="button" aria-label="Next image"></button>
           <span class="visually-hidden" id="slideStatus" role="status" aria-live="polite">Image 1 of 13</span>
@@ -622,10 +622,16 @@
     const projectImage = document.getElementById("projectImage");
     // Decode offscreen so the image and its frame can change in the same paint.
     const decodedSlides = new Map();
+    const slideSources = (src) => {
+      const base = src.replace("assets/bendix/", "assets/bendix/optimized/").replace(/\.jpg$/, "");
+      return { src: base + "-2000.jpg", srcset: base + "-960.jpg 1x, " + base + "-2000.jpg 2x" };
+    };
     const prepareSlide = (src) => {
       if (!decodedSlides.has(src)) {
         const image = new Image();
-        image.src = src;
+        const sources = slideSources(src);
+        image.srcset = sources.srcset;
+        image.src = sources.src;
         const ready = image.decode().then(() => image).catch((error) => {
           decodedSlides.delete(src);
           throw error;
@@ -648,15 +654,17 @@
       requestedSlideIndex = (requestedSlideIndex + direction + projectSlides.length) % projectSlides.length;
       const targetIndex = requestedSlideIndex;
       const request = ++slideRequest;
+      let decodedImage;
       try {
-        await prepareSlide(projectSlides[targetIndex]);
+        decodedImage = await prepareSlide(projectSlides[targetIndex]);
       } catch {
         if (request === slideRequest) requestedSlideIndex = projectSlideIndex;
         return;
       }
       if (request !== slideRequest) return;
       projectSlideIndex = targetIndex;
-      projectImage.src = projectSlides[projectSlideIndex];
+      projectImage.srcset = decodedImage.srcset;
+      projectImage.src = decodedImage.src;
       projectImage.parentElement.classList.toggle("is-landscape", projectSlides[projectSlideIndex].endsWith("_H.jpg"));
       projectImage.alt = "Bendix, Manchester, image " + (projectSlideIndex + 1) + " of " + projectSlides.length;
       updateProjectCounter();
