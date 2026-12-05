@@ -69,6 +69,8 @@
       outline-offset: 5px;
     }
     [hidden] { display: none !important; }
+    .landing-heading { display: contents; margin: 0; font: inherit; }
+    .navigation-heading { margin: 0; font: inherit; }
     .cursor-dot { display: none; }
     .site { min-height: 100svh; }
     .landing {
@@ -351,7 +353,7 @@
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
   <div class="landing" id="landing" aria-label="Enter Studio Millership">
-    <img class="landing-logo" src="SM_LOGO.png" alt="Studio Millership">
+    <h1 class="landing-heading"><img class="landing-logo" src="SM_LOGO.png" alt="Studio Millership"></h1>
   </div>
 
   <div class="site">
@@ -368,9 +370,9 @@
           </div>
         </div>
         <div class="works-menu">
-          <button class="works-toggle" id="worksToggle" type="button" aria-expanded="false" aria-controls="worksList">Works</button>
+          <h2 class="navigation-heading"><button class="works-toggle" id="worksToggle" type="button" aria-expanded="false" aria-controls="worksList">Works</button></h2>
           <ul class="works-list" id="worksList" hidden>
-            <li><a href="bendix.html">Bendix</a></li>
+            <li><a href="/bendix.html">Bendix</a></li>
             <li>Apex</li>
             <li>Wickside</li>
             <li>London Flagship</li>
@@ -574,7 +576,7 @@
     const worksToggle = document.getElementById("worksToggle");
     const menuLinks = document.getElementById("menuLinks");
     const worksList = document.getElementById("worksList");
-    const worksMenu = worksToggle.parentElement;
+    const worksMenu = worksToggle.closest(".works-menu");
     const aboutPanel = document.getElementById("aboutPanel");
     const contactPanel = document.getElementById("contactPanel");
     const cursorDot = document.getElementById("cursorDot");
