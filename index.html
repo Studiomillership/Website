@@ -495,6 +495,12 @@
         line-height: 1.2;
       }
     }
+    .mobile-scroll-cue { display: none; }
+    @media (max-width: 760px) {
+      .mobile-scroll-cue { display: grid; place-items: center; width: 44px; height: 44px; margin: 24px auto 0; grid-column: 1 / -1; }
+      .mobile-scroll-cue::before { content: ""; width: 14px; height: 14px; background: #3d3d35; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+      .image-layout-home { row-gap: 0; }
+    }
   </style>
 </head>
 
@@ -541,6 +547,7 @@
           <figure class="image-slot image-type-a" data-image-type="A">
             <img src="assets/optimized/01_1_SM_BN_A-2000.jpg" srcset="assets/optimized/01_1_SM_BN_A-960.jpg 772w, assets/optimized/01_1_SM_BN_A-2000.jpg 1609w" sizes="(max-width: 760px) 90vw, 35.5714vw" width="1609" height="2000" alt="Sculptural curved staircase with Vibia lighting at Bendix Street, a Build to Rent development in Manchester." decoding="async" fetchpriority="high">
           </figure>
+          <button class="mobile-scroll-cue" id="mobileScrollCue" type="button" aria-label="Scroll to the next images"></button>
         </section>
         <section class="image-layout" data-layout="B+E4" aria-label="Selected work 2">
           <figure class="image-slot image-type-b" data-image-type="B">
@@ -736,6 +743,11 @@
     let panelOpener = null;
     let smoothScroll = null;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    document.getElementById("mobileScrollCue").addEventListener("click", () => {
+      const target = document.querySelectorAll(".image-layout")[1];
+      if (smoothScroll) smoothScroll.scrollTo(target, { duration: reducedMotion.matches ? 0 : 1.2 });
+      else target.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+    });
     const initialiseSmoothScroll = () => {
       smoothScroll?.destroy();
       smoothScroll = null;
