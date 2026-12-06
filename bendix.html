@@ -381,14 +381,13 @@
     body.is-navigation-open main, body.is-navigation-open .project-links, body.is-navigation-open .project-counter { visibility: hidden; }
     body.is-panel-open .menu-toggle { visibility: hidden; }
     .works-toggle:focus:not(:focus-visible) { outline: none; }
-    body:has(#aboutPanel:not([hidden]), #contactPanel:not([hidden])) .home-link { display: none; }
-    #projectTextPanel { padding-top: calc(var(--page-edge-y) + 80px); }
+    body:has(#aboutPanel:not([hidden]), #contactPanel:not([hidden]), #projectTextPanel:not([hidden])) .home-link { display: none; }
     @media (max-width: 760px) {
       .menu-arrow { width: 22px; height: 22px; }
       .menu-links { top: calc(var(--page-edge-y) + 64px); font-size: 22px; }
       .works-fragments { font-size: 22px; }
       .project-links, .project-counter { font-size: 22px; }
-      #aboutPanel .panel-close, #contactPanel .panel-close {
+      #aboutPanel .panel-close, #contactPanel .panel-close, #projectTextPanel .panel-close {
         display: flex;
         align-items: flex-start;
         min-height: 44px;
@@ -478,7 +477,7 @@
       <section class="about-panel" id="projectTextPanel" aria-label="About Bendix" role="dialog" aria-modal="true" data-lenis-prevent hidden>
         <button class="panel-close" type="button">Close</button>
         <div class="about-copy">
-          <h1 class="project-title"><strong>Bendix Street, Manchester</strong></h1>
+          <h1 class="project-title">Bendix Street, Manchester</h1>
           <p>Commissioned by Europa Capital, Bendix Street encompasses 335m&sup2; of shared living spaces across three floors of a 161-home rental development on the edge of Manchester&rsquo;s Ancoats neighbourhood. Conceived as a shopfront to contemporary living, former retail spaces are reimagined as interconnected interiors that embrace the theatre of the street whilst offering a sense of retreat from it.</p>
           <p>Drawing on the spatial language of retail, sculptural zinc forms and bespoke joinery define places to gather, work and withdraw. Richly figured timber, pale terrazzo and delicately suspended lighting articulate a gradual transition from public to private.</p>
           <p>An interplay between the architectural and the domestic informs the interior throughout. Glossy hues of burgundy and chocolate sit alongside tactile fabrics and handmade ceramics, whilst a lighter material palette on the upper floor responds to the openness of the rooftop terrace and skyline beyond.</p>
