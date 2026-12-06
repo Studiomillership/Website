@@ -350,10 +350,10 @@
     .project-slideshow img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .project-slideshow.is-landscape { top: 50.2618%; width: min(108.2024svh, calc(100vw - 2 * var(--page-edge-x))); height: auto; aspect-ratio: 4 / 3; transform: translate(-50%, -50%); }
     .project-slideshow.is-landscape img { object-fit: contain; }
-    .project-links { position: fixed; left: var(--page-edge-x); bottom: var(--page-edge-y); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; z-index: 5; font-size: 16px; line-height: 1.45; }
+    .project-links { position: fixed; left: var(--page-edge-x); bottom: var(--page-edge-y); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; z-index: 5; font-size: 28px; line-height: 1.2; }
     .slide-control { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; }
     .project-slideshow { touch-action: pan-y pinch-zoom; }
-    .project-counter { position: fixed; right: var(--page-edge-x); bottom: var(--page-edge-y); margin: 0; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; z-index: 5; }
+    .project-counter { position: fixed; right: var(--page-edge-x); bottom: var(--page-edge-y); margin: 0; font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; z-index: 5; }
     .slide-previous { left: 0; }
     .slide-next { right: 0; }
     .slide-control:focus-visible { outline-offset: -4px; }
@@ -386,6 +386,7 @@
       .menu-arrow { width: 22px; height: 22px; }
       .menu-links { top: calc(var(--page-edge-y) + 64px); font-size: 22px; }
       .works-fragments { font-size: 22px; }
+      .project-links, .project-counter { font-size: 22px; }
       #aboutPanel .panel-close, #contactPanel .panel-close {
         display: flex;
         align-items: flex-start;
@@ -437,7 +438,6 @@
       <main aria-label="Bendix project images" class="project-stage">
         <nav class="project-links" aria-label="Project navigation">
           <button id="projectTextButton" type="button" aria-controls="projectTextPanel" aria-haspopup="dialog">Text</button>
-          <a href="/#work">Home</a>
         </nav>
         <p class="project-counter" id="projectCounter" aria-hidden="true"></p>
         <div class="project-slideshow" aria-roledescription="carousel" aria-label="Bendix slideshow">
