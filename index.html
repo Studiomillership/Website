@@ -481,6 +481,7 @@
     body.is-navigation-open { overflow: hidden; }
     body.is-navigation-open main, body.is-navigation-open .project-links, body.is-navigation-open .project-counter { visibility: hidden; }
     body.is-panel-open .menu-toggle { visibility: hidden; }
+    .works-toggle:focus:not(:focus-visible) { outline: none; }
     body:has(#aboutPanel:not([hidden]), #contactPanel:not([hidden])) .home-link { display: none; }
     @media (max-width: 760px) {
       .menu-arrow { width: 22px; height: 22px; }
@@ -490,7 +491,7 @@
         display: flex;
         align-items: flex-start;
         min-height: 44px;
-        font-size: 22px;
+        font-size: 16px;
         line-height: 1.2;
       }
     }
@@ -782,7 +783,6 @@
       document.querySelectorAll(".project-links, .project-counter").forEach((item) => { item.inert = expanded; });
       if (expanded) {
         smoothScroll?.stop();
-        worksToggle.focus({ preventScroll: true });
       } else {
         setWorksOpen(false);
         if (!document.body.classList.contains("is-panel-open")) smoothScroll?.start();
