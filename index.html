@@ -497,7 +497,7 @@
     }
     .mobile-scroll-cue { display: none; }
     @media (max-width: 760px) {
-      .mobile-scroll-cue { display: grid; place-items: center; width: 44px; height: 44px; margin: 24px auto 0; grid-column: 1 / -1; }
+      .mobile-scroll-cue { display: grid; place-items: center; width: 44px; height: 44px; margin: 24px auto 0; grid-column: 1 / -1; transform: translateY(var(--cue-offset, 0px)); }
       .mobile-scroll-cue::before { content: ""; width: 14px; height: 14px; background: #3d3d35; clip-path: polygon(0 0, 100% 0, 50% 100%); }
       .image-layout-home { row-gap: 0; }
     }
@@ -743,6 +743,24 @@
     let panelOpener = null;
     let smoothScroll = null;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileScrollCue = document.getElementById("mobileScrollCue");
+    const firstHomepageSection = document.querySelector(".image-layout-home");
+    let cueOffset = 0;
+    const positionMobileScrollCue = () => {
+      if (!window.matchMedia("(max-width: 760px)").matches) return;
+      const sectionTop = firstHomepageSection.getBoundingClientRect().top;
+      const imageBottom = firstHomepageSection.querySelector("img").getBoundingClientRect().bottom - sectionTop;
+      const visibleBottom = window.visualViewport?.height ?? window.innerHeight;
+      const cueBounds = mobileScrollCue.getBoundingClientRect();
+      const naturalCentre = cueBounds.top - sectionTop + cueBounds.height / 2 - cueOffset;
+      const targetCentre = Math.max(imageBottom + cueBounds.height / 2, (imageBottom + visibleBottom) / 2);
+      cueOffset = targetCentre - naturalCentre;
+      mobileScrollCue.style.setProperty("--cue-offset", cueOffset + "px");
+    };
+    window.addEventListener("resize", positionMobileScrollCue);
+    window.visualViewport?.addEventListener("resize", positionMobileScrollCue);
+    if ("ResizeObserver" in window) new ResizeObserver(positionMobileScrollCue).observe(firstHomepageSection);
+    requestAnimationFrame(positionMobileScrollCue);
     document.getElementById("mobileScrollCue").addEventListener("click", () => {
       const target = document.querySelectorAll(".image-layout")[1];
       if (smoothScroll) smoothScroll.scrollTo(target, { duration: reducedMotion.matches ? 0 : 1.2 });
