@@ -481,10 +481,18 @@
     body.is-navigation-open { overflow: hidden; }
     body.is-navigation-open main, body.is-navigation-open .project-links, body.is-navigation-open .project-counter { visibility: hidden; }
     body.is-panel-open .menu-toggle { visibility: hidden; }
+    body:has(#aboutPanel:not([hidden]), #contactPanel:not([hidden])) .home-link { display: none; }
     @media (max-width: 760px) {
       .menu-arrow { width: 22px; height: 22px; }
       .menu-links { top: calc(var(--page-edge-y) + 64px); font-size: 22px; }
       .works-fragments { font-size: 22px; }
+      #aboutPanel .panel-close, #contactPanel .panel-close {
+        display: flex;
+        align-items: flex-start;
+        min-height: 44px;
+        font-size: 22px;
+        line-height: 1.2;
+      }
     }
   </style>
 </head>
@@ -847,7 +855,7 @@
         else if (!menuLinks.hidden) toggleMenu();
       }
       if (event.key === "Tab" && panel) {
-        const controls = [document.getElementById("homeLink"), ...panel.querySelectorAll("button, a")];
+        const controls = [document.getElementById("homeLink"), ...panel.querySelectorAll("button, a")].filter((item) => item.getClientRects().length > 0);
         const first = controls[0];
         const last = controls[controls.length - 1];
         if (event.shiftKey && document.activeElement === first) {
