@@ -463,6 +463,29 @@
     @media (prefers-reduced-motion: reduce) {
       .landing { transition: none; }
     }
+
+    /* Shared full-screen navigation; the page remains in place underneath. */
+    .site-menu { z-index: 30; pointer-events: none; color: #3d3d35; }
+    .site-menu > a, .site-menu > button, .menu-links { pointer-events: auto; }
+    .home-link { display: flex; align-items: center; min-height: 40px; }
+    .menu-toggle { gap: 8px; }
+    .menu-arrow { width: 27px; height: 27px; background: #3d3d35; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .navigation-backdrop { position: fixed; inset: 0; z-index: -1; background: var(--paper); pointer-events: auto; }
+    .menu-links { position: fixed; top: calc(var(--page-edge-y) + 80px); right: var(--page-edge-x); bottom: var(--page-edge-y); max-width: calc(100vw - 2 * var(--page-edge-x)); margin: 0; padding-bottom: 60px; overflow-y: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 0; font-size: 28px; line-height: 1.2; text-align: right; }
+    .menu-links button { line-height: inherit; text-align: right; min-height: 0; }
+    .works-toggle { font-size: inherit; }
+    .works-menu.is-open .works-list { position: static; min-width: 0; }
+    .works-list { margin: 1.2em 0; gap: 0; color: rgb(100, 100, 100); font-size: inherit; line-height: inherit; }
+    .works-fragments { position: fixed; right: var(--page-edge-x); bottom: var(--page-edge-y); margin: 0; font-size: 28px; line-height: 1.2; }
+    .menu-links button:disabled { opacity: 1; }
+    body.is-navigation-open { overflow: hidden; }
+    body.is-navigation-open main, body.is-navigation-open .project-links, body.is-navigation-open .project-counter { visibility: hidden; }
+    body.is-panel-open .menu-toggle { visibility: hidden; }
+    @media (max-width: 760px) {
+      .menu-arrow { width: 22px; height: 22px; }
+      .menu-links { top: calc(var(--page-edge-y) + 64px); font-size: 22px; }
+      .works-fragments { font-size: 22px; }
+    }
   </style>
 </head>
 
@@ -476,28 +499,31 @@
   <div class="site">
     <div class="page" id="page">
       <nav class="site-menu" aria-label="Studio navigation">
-        <div>
-          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open studio menu" aria-expanded="false" aria-controls="menuLinks">
-            <span class="menu-square" aria-hidden="true"></span>
-            <span class="menu-circle" aria-hidden="true"></span>
-          </button>
-          <div class="menu-links" id="menuLinks" hidden>
-            <button id="aboutButton" type="button">Information</button>
-            <button id="contactButton" type="button">Contact</button>
+        <a class="home-link" id="homeLink" href="/#work" aria-label="Home">
+          <span class="menu-square" aria-hidden="true"></span>
+        </a>
+        <div class="navigation-backdrop" id="menuBackdrop" hidden></div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open studio menu" aria-expanded="false" aria-controls="menuLinks">
+          <span class="menu-circle" aria-hidden="true"></span>
+          <span class="menu-arrow" aria-hidden="true"></span>
+        </button>
+        <div class="menu-links" id="menuLinks" hidden>
+          <div class="works-menu">
+            <h2 class="navigation-heading"><button class="works-toggle" id="worksToggle" type="button" aria-expanded="false" aria-controls="worksList">Works</button></h2>
+            <ul class="works-list" id="worksList" hidden>
+              <li><a href="/bendix.html">Bendix</a></li>
+              <li>Apex</li>
+              <li>Wickside</li>
+              <li>London Flagship</li>
+              <li>The Lark</li>
+              <li>Neptune</li>
+              <li>Crown Works</li>
+            </ul>
           </div>
-        </div>
-        <div class="works-menu">
-          <h2 class="navigation-heading"><button class="works-toggle" id="worksToggle" type="button" aria-expanded="false" aria-controls="worksList">Works</button></h2>
-          <ul class="works-list" id="worksList" hidden>
-            <li><a href="/bendix.html">Bendix</a></li>
-            <li>Apex</li>
-            <li>Wickside</li>
-            <li>London Flagship</li>
-            <li>The Lark</li>
-            <li>Neptune</li>
-            <li>Crown Works</li>
-            <li class="works-fragments">Fragments</li>
-          </ul>
+          <button id="aboutButton" type="button">About</button>
+          <button id="servicesButton" type="button" disabled>Services</button>
+          <button id="contactButton" type="button">Contact</button>
+          <span class="works-fragments">Fragments</span>
         </div>
       </nav>
       <!-- As project pages are published, link their homepage imagery to the canonical project URL while preserving image geometry and scroll controls. -->
@@ -714,6 +740,7 @@
       if (!landing.classList.contains("is-hidden") || !aboutPanel.hidden || !contactPanel.hidden) {
         smoothScroll.stop();
       }
+      if (document.body.classList.contains("is-navigation-open")) smoothScroll.stop();
     };
     document.getElementById("smoothScrollLibrary").addEventListener("load", initialiseSmoothScroll);
     reducedMotion.addEventListener("change", initialiseSmoothScroll);
@@ -732,44 +759,72 @@
       document.querySelectorAll('main img[loading="lazy"]').forEach((image) => imageLoader.observe(image));
     }
 
-    const toggleMenu = () => {
-      const expanded = menuToggle.getAttribute("aria-expanded") !== "true";
-      menuToggle.setAttribute("aria-expanded", String(expanded));
-      menuToggle.setAttribute("aria-label", expanded ? "Close studio menu" : "Open studio menu");
-      menuLinks.hidden = !expanded;
-    };
-    menuToggle.addEventListener("click", (event) => {
-      event.stopPropagation();
-      toggleMenu();
-    });
-    document.getElementById("menuLinks").parentElement.addEventListener("click", (event) => {
-      if (event.target.closest("#menuLinks")) event.stopPropagation();
-    });
-    document.addEventListener("click", () => {
-      if (!menuLinks.hidden) toggleMenu();
-    });
     const setWorksOpen = (expanded) => {
       worksToggle.setAttribute("aria-expanded", String(expanded));
       worksMenu.classList.toggle("is-open", expanded);
       worksList.hidden = !expanded;
     };
+    const setMenuOpen = (expanded, restoreFocus = true) => {
+      menuToggle.setAttribute("aria-expanded", String(expanded));
+      menuToggle.setAttribute("aria-label", expanded ? "Close studio menu" : "Open studio menu");
+      menuLinks.hidden = !expanded;
+      document.getElementById("menuBackdrop").hidden = !expanded;
+      document.body.classList.toggle("is-navigation-open", expanded);
+      document.querySelector("main").inert = expanded || document.body.classList.contains("is-panel-open");
+      document.querySelectorAll(".project-links, .project-counter").forEach((item) => { item.inert = expanded; });
+      if (expanded) {
+        smoothScroll?.stop();
+        worksToggle.focus({ preventScroll: true });
+      } else {
+        setWorksOpen(false);
+        if (!document.body.classList.contains("is-panel-open")) smoothScroll?.start();
+        if (restoreFocus) menuToggle.focus({ preventScroll: true });
+      }
+    };
+    const toggleMenu = () => setMenuOpen(menuLinks.hidden);
+    menuToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleMenu();
+    });
+    menuLinks.addEventListener("click", (event) => {
+      if (event.target.closest("button, a")) event.stopPropagation();
+    });
+    document.addEventListener("click", (event) => {
+      if (menuLinks.hidden || event.target.closest("#menuToggle")) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      setMenuOpen(false);
+    });
     worksToggle.addEventListener("click", () => {
       setWorksOpen(worksToggle.getAttribute("aria-expanded") !== "true");
     });
-    document.addEventListener("pointerdown", (event) => {
-      if (!worksMenu.contains(event.target)) setWorksOpen(false);
-    });
-    worksMenu.addEventListener("focusout", (event) => {
-      if (!worksMenu.contains(event.relatedTarget)) setWorksOpen(false);
+    document.addEventListener("keydown", (event) => {
+      if (menuLinks.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setMenuOpen(false);
+      }
+      if (event.key === "Tab") {
+        const controls = [document.getElementById("homeLink"), menuToggle, ...menuLinks.querySelectorAll("button:not(:disabled), a[href]")].filter((item) => !item.closest("[hidden]"));
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault(); first.focus();
+        }
+      }
     });
 
     const openPanel = (panel, opener) => {
+      if (!menuLinks.hidden) setMenuOpen(false, false);
       smoothScroll?.stop();
-      panelOpener = opener;
+      panelOpener = opener === document.getElementById("projectTextButton") ? opener : menuToggle;
       panel.hidden = false;
       document.body.classList.add("is-panel-open");
       document.querySelector("main").inert = true;
-      document.querySelector(".site-menu").inert = true;
+
       panel.querySelector(".panel-close").focus();
     };
     const closePanels = () => {
@@ -777,7 +832,7 @@
       contactPanel.hidden = true;
       document.body.classList.remove("is-panel-open");
       document.querySelector("main").inert = false;
-      document.querySelector(".site-menu").inert = false;
+
       panelOpener?.focus();
       smoothScroll?.start();
     };
@@ -792,7 +847,7 @@
         else if (!menuLinks.hidden) toggleMenu();
       }
       if (event.key === "Tab" && panel) {
-        const controls = Array.from(panel.querySelectorAll("button, a"));
+        const controls = [document.getElementById("homeLink"), ...panel.querySelectorAll("button, a")];
         const first = controls[0];
         const last = controls[controls.length - 1];
         if (event.shiftKey && document.activeElement === first) {
@@ -853,6 +908,15 @@
       };
       requestAnimationFrame(scrollIntoHomepage);
     };
+    document.getElementById("homeLink").addEventListener("click", (event) => {
+      event.preventDefault();
+      setMenuOpen(false, false);
+      if (document.body.classList.contains("is-panel-open")) closePanels();
+      if (!document.body.classList.contains("has-entered")) enterSite();
+      else if (smoothScroll) smoothScroll.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+      history.replaceState(null, "", "/#work");
+    });
     landing.addEventListener("click", enterSite);
     landing.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
