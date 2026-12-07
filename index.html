@@ -368,10 +368,11 @@
       font-size: 28px;
       line-height: 1.2;
     }
-    @media (hover: hover) and (pointer: fine) {
-      body, a, button, .landing { cursor: none; }
+    @media (any-hover: hover), (any-pointer: fine) {
+      body.has-custom-cursor, body.has-custom-cursor * { cursor: none !important; }
+      body.has-custom-cursor .cursor-dot { display: block; }
       .cursor-dot {
-        display: block;
+        display: none;
         position: fixed;
         left: -20px;
         top: -20px;
@@ -962,7 +963,20 @@
         enterSite();
       }
     });
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    // Follow the actual input, including mice connected to touch-enabled PCs.
+    {
+      let lastTouchInput = -Infinity;
+      const hideCustomCursor = () => document.body.classList.remove("has-custom-cursor");
+      const isMouseClick = (event) => event.detail !== 0 &&
+        (!event.pointerType || event.pointerType === "mouse") &&
+        !event.sourceCapabilities?.firesTouchEvents &&
+        performance.now() - lastTouchInput > 700;
+      window.addEventListener("touchstart", () => {
+        lastTouchInput = performance.now();
+        hideCustomCursor();
+      }, { passive: true });
+      window.addEventListener("blur", hideCustomCursor);
+      document.documentElement.addEventListener("mouseleave", hideCustomCursor);
       let cursorY = 0;
       let cursorX = 0;
       let cursorFrame = 0;
@@ -984,30 +998,19 @@
           updateCursorDirection();
         });
       };
-      window.addEventListener("mousemove", (event) => {
+      const trackMouse = (event) => {
+        if ((event.pointerType && event.pointerType !== "mouse") || event.sourceCapabilities?.firesTouchEvents) {
+          hideCustomCursor();
+          return;
+        }
+        if (!event.pointerType && performance.now() - lastTouchInput < 700) return;
+        lastTouchInput = -Infinity;
         cursorX = event.clientX;
         cursorY = event.clientY;
+        cursorDot.style.left = cursorX + "px";
+        cursorDot.style.top = cursorY + "px";
+        document.body.classList.add("has-custom-cursor");
         scheduleCursorUpdate();
-      });
-      window.addEventListener("scroll", scheduleCursorUpdate, { passive: true });
-      window.addEventListener("resize", scheduleCursorUpdate);
-      document.addEventListener("click", (event) => {
-        if (!document.body.classList.contains("has-entered") || document.body.classList.contains("is-panel-open")) return;
-        if (event.target.closest('a, button, nav, [role="dialog"], #landing')) return;
-        if (window.getSelection()?.toString()) return;
-        const sections = Array.from(document.querySelectorAll(".image-layout"));
-        const firstSection = firstImageSection.getBoundingClientRect();
-        const showingFirstImage = firstSection.top <= 1 && firstSection.bottom > 0;
-        const down = showingFirstImage || event.clientY >= window.innerHeight / 2;
-        const target = down
-          ? sections.find((section) => section.getBoundingClientRect().top > 2)
-          : sections.slice().reverse().find((section) => section.getBoundingClientRect().top < -2);
-        if (!target) return;
-        if (smoothScroll) smoothScroll.scrollTo(target, { duration: 1.2 });
-        else target.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
-      });
-      new MutationObserver(updateCursorDirection).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    }
-  </script>
-</body>
-</html>
+      };
+      window.addEventListener("PointerEvent" in window ? "pointermove" : "mousemove", trackMouse, { passive: true });
+      window.addEventListener("scroll", scheduleCursorUpdate, { passive: true
