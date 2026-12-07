@@ -368,38 +368,37 @@
       font-size: 28px;
       line-height: 1.2;
     }
-    @media (any-hover: hover), (any-pointer: fine) {
-      body.has-custom-cursor, body.has-custom-cursor * { cursor: none !important; }
-      body.has-custom-cursor .cursor-dot { display: block; }
-      .cursor-dot {
-        display: none;
-        position: fixed;
-        left: -20px;
-        top: -20px;
-        z-index: 999;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--ink);
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-      }
-      body:not(.is-panel-open) .cursor-dot {
-        width: calc(var(--cursor-size, 27px) * 0.75);
-        height: calc(var(--cursor-size, 27px) * 0.75);
-        border-radius: 0;
-        clip-path: polygon(0 0, 100% 0, 50% 100%);
-      }
-      body:not(.has-entered) .cursor-dot { left: 50%; top: 80%; }
-      body.has-entered:not(.is-panel-open) .cursor-dot[data-direction="up"] {
-        clip-path: polygon(50% 0, 100% 100%, 0 100%);
-      }
-      body.has-entered:not(.is-panel-open) .cursor-dot.is-clickable {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        clip-path: none;
-      }
+    /* Mouse input activates this cursor, independent of device media queries. */
+    body.has-custom-cursor, body.has-custom-cursor * { cursor: none !important; }
+    body.has-custom-cursor .cursor-dot { display: block; }
+    .cursor-dot {
+      display: none;
+      position: fixed;
+      left: -20px;
+      top: -20px;
+      z-index: 999;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    body:not(.is-panel-open) .cursor-dot {
+      width: calc(var(--cursor-size, 27px) * 0.75);
+      height: calc(var(--cursor-size, 27px) * 0.75);
+      border-radius: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    body:not(.has-entered) .cursor-dot { left: 50%; top: 80%; }
+    body.has-entered:not(.is-panel-open) .cursor-dot[data-direction="up"] {
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+    body.has-entered:not(.is-panel-open) .cursor-dot.is-clickable {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      clip-path: none;
     }
     @media (max-width: 760px) {
       :root {
@@ -1012,7 +1011,13 @@
         document.body.classList.add("has-custom-cursor");
         scheduleCursorUpdate();
       };
-      window.addEventListener("PointerEvent" in window ? "pointermove" : "mousemove", trackMouse, { passive: true });
+      window.addEventListener("mousemove", trackMouse, { passive: true });
+      if ("PointerEvent" in window) {
+        window.addEventListener("pointermove", trackMouse, { passive: true });
+        window.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "mouse") trackMouse(event);
+        }, { passive: true });
+      }
       window.addEventListener("scroll", scheduleCursorUpdate, { passive: true });
       window.addEventListener("resize", scheduleCursorUpdate);
       document.addEventListener("click", (event) => {
