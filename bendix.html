@@ -249,10 +249,11 @@
       font-size: 28px;
       line-height: 1.2;
     }
-    @media (hover: hover) and (pointer: fine) {
-      body, a, button, .landing { cursor: none; }
+    @media (any-hover: hover), (any-pointer: fine) {
+      body.has-custom-cursor, body.has-custom-cursor * { cursor: none !important; }
+      body.has-custom-cursor .cursor-dot { display: block; }
       .cursor-dot {
-        display: block;
+        display: none;
         position: fixed;
         left: -20px;
         top: -20px;
@@ -329,7 +330,7 @@
       .landing { transition: none; }
     }
     .project-stage { position: relative; height: 100svh; }
-    @media (hover: hover) and (pointer: fine) {
+    @media (any-hover: hover), (any-pointer: fine) {
       body:not(.is-panel-open) .cursor-dot {
         width: calc(var(--cursor-size, 27px) * 0.75);
         height: calc(var(--cursor-size, 27px) * 0.75);
@@ -840,7 +841,20 @@
       }
     });
 
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    // Follow the actual input, including mice connected to touch-enabled PCs.
+    {
+      let lastTouchInput = -Infinity;
+      const hideCustomCursor = () => document.body.classList.remove("has-custom-cursor");
+      const isMouseClick = (event) => event.detail !== 0 &&
+        (!event.pointerType || event.pointerType === "mouse") &&
+        !event.sourceCapabilities?.firesTouchEvents &&
+        performance.now() - lastTouchInput > 700;
+      window.addEventListener("touchstart", () => {
+        lastTouchInput = performance.now();
+        hideCustomCursor();
+      }, { passive: true });
+      window.addEventListener("blur", hideCustomCursor);
+      document.documentElement.addEventListener("mouseleave", hideCustomCursor);
       let cursorX = 0;
       let cursorY = 0;
       let cursorFrame = 0;
@@ -857,14 +871,26 @@
       const scheduleProjectCursor = () => {
         if (!cursorFrame) cursorFrame = requestAnimationFrame(updateProjectCursor);
       };
-      window.addEventListener("mousemove", (event) => {
+      const trackMouse = (event) => {
+        if ((event.pointerType && event.pointerType !== "mouse") || event.sourceCapabilities?.firesTouchEvents) {
+          hideCustomCursor();
+          return;
+        }
+        if (!event.pointerType && performance.now() - lastTouchInput < 700) return;
+        lastTouchInput = -Infinity;
         cursorX = event.clientX;
         cursorY = event.clientY;
+        cursorDot.style.left = cursorX + "px";
+        cursorDot.style.top = cursorY + "px";
+        document.body.classList.add("has-custom-cursor");
         scheduleProjectCursor();
-      });
+      };
+      window.addEventListener("PointerEvent" in window ? "pointermove" : "mousemove", trackMouse, { passive: true });
       window.addEventListener("resize", scheduleProjectCursor);
       new MutationObserver(scheduleProjectCursor).observe(document.body, { attributes: true, attributeFilter: ["class"] });
       document.addEventListener("click", (event) => {
+        if (!isMouseClick(event) || !menuLinks.hidden) return;
+        if (mobileCarousel.matches && event.target.closest("#projectRail")) return;
         if (panels.some((panel) => !panel.hidden)) return;
         if (event.target.closest('a, button, nav, [role="dialog"]')) return;
         if (window.getSelection()?.toString()) return;
