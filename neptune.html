@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Neptune | Studio Millership</title>
+  <meta name="description" content="Neptune interiors by Studio Millership, with dining, workspace and lounge areas, curved timber screening and upholstered seating.">
+  <link rel="canonical" href="https://www.studiomillership.com/neptune.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Studio Millership">
+  <meta property="og:title" content="Neptune | Studio Millership">
+  <meta property="og:description" content="Neptune interiors by Studio Millership, with dining, workspace and lounge areas, curved timber screening and upholstered seating.">
+  <meta property="og:url" content="https://www.studiomillership.com/neptune.html">
+  <meta property="og:image" content="https://www.studiomillership.com/assets/optimized/07_1_SM_NP_D2-2000.jpg">
+  <meta property="og:image:alt" content="Dining and workspace interior with curved timber screening and a desk beside the window.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Neptune | Studio Millership">
+  <meta name="twitter:description" content="Neptune interiors by Studio Millership, with dining, workspace and lounge areas, curved timber screening and upholstered seating.">
+  <meta name="twitter:image" content="https://www.studiomillership.com/assets/optimized/07_1_SM_NP_D2-2000.jpg">
+  <meta name="twitter:image:alt" content="Dining and workspace interior with curved timber screening and a desk beside the window.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Studio Millership",
+      "url": "https://www.studiomillership.com/",
+      "description": "A London-based design studio creating expressive interiors and furniture across living, hospitality and retail. Grounded in architectural thinking.",
+      "logo": "https://www.studiomillership.com/SM_LOGO.png",
+      "sameAs": [
+        "https://www.instagram.com/studiomillership/"
+      ]
+    }
+  </script>
+  <link rel="icon" type="image/png" sizes="180x180" href="./favicon.png?v=324798">
+  <link rel="shortcut icon" href="./favicon.ico?v=324798">
+  <link rel="apple-touch-icon" href="./favicon.png?v=324798">
+
+  <style>
+    :root {
+      --paper: #ece8e4;
+      --ink: #050505;
+      --page-edge-x: 3.5vw;
+      --page-edge-y: 6.4svh;
+      --landing-gap: clamp(34px, 3.2vw, 64px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: clip; }
+    .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.has-entered { overflow-y: auto; }
+    body.has-entered.is-panel-open { overflow: hidden; }
+    a, button { color: inherit; font: inherit; }
+    a { text-decoration: none; }
+    button { border: 0; padding: 0; background: transparent; cursor: pointer; }
+    button:focus-visible, a:focus-visible {
+      outline: 1px solid currentColor;
+      outline-offset: 5px;
+    }
+    [hidden] { display: none !important; }
+    .navigation-heading { margin: 0; font: inherit; }
+    .project-title { margin: 0 0 1.35em; font: inherit; }
+    .cursor-dot { display: none; }
+    .site { min-height: 100svh; }
+    .landing {
+      position: relative;
+      height: 100svh;
+      z-index: 20;
+      background: var(--paper);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .landing.is-hidden { display: none; }
+    body:not(.has-entered) .site-menu { visibility: hidden; }
+    body.is-entering { overflow-y: auto; }
+    .landing-logo {
+      position: absolute;
+      left: var(--landing-gap);
+      bottom: var(--landing-gap);
+      width: calc(100vw - (var(--landing-gap) * 2));
+      height: auto;
+      display: block;
+    }
+    .page {
+      position: relative;
+      min-height: 100svh;
+    }
+    /* Desktop canvas follows the 1400 x 764 reference grid. */
+    .image-layout {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1400 / 764;
+    }
+    .image-slot {
+      position: absolute;
+      left: var(--image-x);
+      top: var(--image-y, 9.6859%);
+      width: var(--image-w);
+      height: var(--image-h, 81.1518%);
+      margin: 0;
+    }
+    .image-slot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .image-type-a { --image-x: 32.2143%; --image-w: 35.5714%; }
+    .image-type-b { --image-x: 12.7143%; --image-w: 35.5714%; }
+    .image-type-c { --image-x: 51.7143%; --image-w: 35.5714%; }
+    .image-type-d1, .image-type-d2, .image-type-d3, .image-type-d4,
+    .image-type-e1, .image-type-e2, .image-type-e3, .image-type-e4 {
+      --image-w: 26.2143%;
+      --image-h: 59.6859%;
+    }
+    .image-type-d1, .image-type-d2, .image-type-d3 { --image-x: 12.7143%; }
+    .image-type-e1, .image-type-e2, .image-type-e3 { --image-x: 61.0714%; }
+    .image-type-d1, .image-type-d4, .image-type-e1, .image-type-e4 { --image-y: 20.1571%; }
+    .image-type-d3, .image-type-e3 { --image-y: 31.0209%; }
+    .image-type-d4 { --image-x: 22.1429%; }
+    .image-type-e4 { --image-x: 51.7143%; }
+    .image-type-f { --image-x: 12.7143%; --image-w: 54.7857%; }
+    .image-type-g { --image-x: 29.6429%; --image-w: 57.6429%; }
+
+    .image-layout-home {
+      height: 100svh;
+      aspect-ratio: auto;
+    }
+    .image-layout-home .image-type-a {
+      left: 50%;
+      width: min(35.5714vw, 65.175svh);
+      transform: translateX(-50%);
+    }
+    .project-label {
+      position: absolute;
+      left: calc(100% + 1.7143vw);
+      bottom: 0;
+      width: max-content;
+      max-width: 12vw;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    .project-label-left {
+      left: auto;
+      right: calc(100% + 1.7143vw);
+      text-align: right;
+    }
+    .site-menu {
+      position: fixed;
+      inset: var(--page-edge-y) var(--page-edge-x) auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 5;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .menu-toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 40px;
+    }
+    .menu-square, .menu-circle {
+      display: block;
+      width: 27px;
+      height: 27px;
+      background: #3d3d35;
+    }
+    .menu-circle { border-radius: 50%; }
+    .menu-links {
+      display: grid;
+      justify-items: start;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .works-menu { position: relative; text-align: right; }
+    .works-toggle { min-height: 32px; font-size: 28px; }
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 5px;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: inherit;
+    }
+    .works-fragments {
+      position: static;
+      margin: 28px 0 0;
+      font-size: 15px;
+      font-family: Baskerville, "Baskerville Old Face", "Times New Roman", serif;
+    }
+    .works-menu.is-open .works-list {
+      position: absolute;
+      top: calc(100% + 14px);
+      right: 0;
+      min-width: max-content;
+    }
+    .about-panel, .contact-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow-y: auto;
+      padding: var(--page-edge-y) var(--page-edge-x);
+      background: var(--paper);
+    }
+    .panel-close {
+      position: absolute;
+      top: var(--page-edge-y);
+      right: var(--page-edge-x);
+      display: block;
+      margin: 0;
+      min-height: 32px;
+    }
+    .about-copy, .contact-copy {
+      font-size: 28px;
+      line-height: 1.2;
+      max-width: 1240px;
+    }
+    .about-copy p { margin: 0 0 1.35em; }
+    .contact-copy p { margin: 0 0 2em; }
+    .about-panel, .contact-panel { display: flex; flex-direction: column; }
+    .panel-close { flex-shrink: 0; }
+    .about-copy, .contact-copy {
+      flex-shrink: 0;
+      width: calc(100% - 90px);
+      overflow-wrap: anywhere;
+    }
+    .contact-copy .contact-enquiry { margin-bottom: 1.5em; }
+    .panel-social {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+      margin-top: auto;
+      padding-top: 48px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+    /* Mouse input activates this cursor, independent of device media queries. */
+    body.has-custom-cursor, body.has-custom-cursor * { cursor: none !important; }
+    body.has-custom-cursor .cursor-dot { display: block; }
+    .cursor-dot {
+      display: none;
+      position: fixed;
+      left: -20px;
+      top: -20px;
+      z-index: 999;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    @media (max-width: 760px) {
+      :root {
+        --page-edge-x: 20px;
+        --page-edge-y: max(24px, env(safe-area-inset-top));
+        --landing-gap: 20px;
+        --mobile-image-gap: 96px;
+      }
+      .image-layout {
+        aspect-ratio: auto;
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--mobile-image-gap) 0;
+        padding: calc(var(--mobile-image-gap) / 2) 20px;
+      }
+      .image-layout-home {
+        height: auto;
+        /* Reserve the full screen even while Safari's toolbars change height. */
+        min-height: 100vh;
+        min-height: 100lvh;
+        padding-top: 120px;
+        align-content: center;
+      }
+      .image-slot {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 0.8032;
+        grid-column: 1 / 11;
+      }
+      .image-layout-home .image-type-a {
+        left: auto;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        transform: none;
+        aspect-ratio: 0.8032;
+      }
+      .image-layout-home img { object-fit: contain; }
+      .image-type-a { grid-column: 2 / 12; }
+      .image-type-c { grid-column: 3 / 13; }
+      .image-type-d1, .image-type-d2, .image-type-d3, .image-type-d4 { grid-column: 1 / 9; }
+      .image-type-e1, .image-type-e2, .image-type-e3, .image-type-e4 { grid-column: 5 / 13; }
+      .image-type-f { grid-column: 1 / 12; aspect-ratio: 1.2371; }
+      .image-type-g { grid-column: 2 / 13; aspect-ratio: 1.2371; }
+      .project-label, .project-label-left {
+        left: 0;
+        right: 0;
+        bottom: -24px;
+        max-width: 100%;
+        width: auto;
+        text-align: right;
+      }
+      .menu-toggle { gap: 9px; }
+      .menu-square, .menu-circle { width: 22px; height: 22px; }
+      .menu-links { margin-top: 14px; }
+      .works-list { gap: 3px; }
+      .about-copy, .contact-copy, .panel-social, .works-toggle { font-size: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .landing { transition: none; }
+    }
+    .project-stage { position: relative; height: 100svh; }
+    /* Mouse input activates this cursor, independent of device media queries. */
+    body:not(.is-panel-open) .cursor-dot {
+      width: calc(var(--cursor-size, 27px) * 0.75);
+      height: calc(var(--cursor-size, 27px) * 0.75);
+      border-radius: 0;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    body:not(.is-panel-open) .cursor-dot[data-direction="left"] {
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+    }
+    body:not(.is-panel-open) .cursor-dot.is-clickable {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      clip-path: none;
+    }
+    .project-slideshow { position: absolute; left: 50%; top: 9.6859%; width: min(35.5714vw, 65.175svh); height: 81.1518%; transform: translateX(-50%); }
+    .project-slideshow img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .project-slideshow.is-landscape { top: 50.2618%; width: min(108.2024svh, calc(100vw - 2 * var(--page-edge-x))); height: auto; aspect-ratio: 4 / 3; transform: translate(-50%, -50%); }
+    .project-slideshow.is-landscape img { object-fit: contain; }
+    .project-links { position: fixed; left: var(--page-edge-x); bottom: var(--page-edge-y); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; z-index: 5; font-size: 28px; line-height: 1.2; }
+    .slide-control { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; }
+    .project-slideshow { touch-action: pan-y pinch-zoom; }
+    .project-counter { position: fixed; right: var(--page-edge-x); bottom: var(--page-edge-y); margin: 0; font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; z-index: 5; }
+    .slide-previous { left: 0; }
+    .slide-next { right: 0; }
+    .slide-control:focus-visible { outline-offset: -4px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 760px) {
+      .project-slideshow { top: 50%; width: min(calc((100vw - 40px) * 0.833333), calc((100svh - 148px) * 0.8032)); height: auto; aspect-ratio: 0.8032; transform: translate(-50%, -50%); }
+      .project-slideshow.is-landscape { top: 50%; width: min(calc(100vw - 40px), calc((100svh - 148px) * 4 / 3)); }
+    }
+
+    /* Shared full-screen navigation; the page remains in place underneath. */
+    .site-menu { z-index: 30; pointer-events: none; color: #3d3d35; }
+    .site-menu > a, .site-menu > button, .menu-links { pointer-events: auto; }
+    .home-link { display: flex; align-items: center; min-height: 40px; }
+    .menu-toggle { gap: 8px; }
+    .menu-arrow { width: 27px; height: 27px; background: #3d3d35; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .navigation-backdrop { position: fixed; inset: 0; z-index: -1; background: var(--paper); pointer-events: auto; }
+    .menu-links { position: fixed; top: calc(var(--page-edge-y) + 80px); right: var(--page-edge-x); bottom: var(--page-edge-y); max-width: calc(100vw - 2 * var(--page-edge-x)); margin: 0; padding-bottom: 60px; overflow-y: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 0; font-size: 28px; line-height: 1.2; text-align: right; }
+    .menu-links button { line-height: inherit; text-align: right; min-height: 0; }
+    .works-toggle { font-size: inherit; }
+    .works-menu.is-open .works-list { position: static; min-width: 0; }
+    .works-list { margin: 1.2em 0; gap: 0; color: rgb(100, 100, 100); font-size: inherit; line-height: inherit; }
+    .works-fragments { position: fixed; right: var(--page-edge-x); bottom: var(--page-edge-y); margin: 0; font-size: 28px; line-height: 1.2; }
+    .menu-links button:disabled { opacity: 1; }
+    body.is-navigation-open { overflow: hidden; }
+    body.is-navigation-open main, body.is-navigation-open .project-links, body.is-navigation-open .project-counter { visibility: hidden; }
+    body.is-panel-open .menu-toggle { visibility: hidden; }
+    .works-toggle:focus:not(:focus-visible) { outline: none; }
+    body:has(#aboutPanel:not([hidden]), #contactPanel:not([hidden]), #projectTextPanel:not([hidden])) .home-link { display: none; }
+    @media (max-width: 760px) {
+      .menu-arrow { width: 22px; height: 22px; }
+      .menu-links { top: calc(var(--page-edge-y) + 64px); font-size: 22px; }
+      .works-fragments { font-size: 22px; }
+      .project-links, .project-counter { font-size: 22px; }
+      #aboutPanel .panel-close, #contactPanel .panel-close, #projectTextPanel .panel-close {
+        display: flex;
+        align-items: flex-start;
+        min-height: 44px;
+        font-size: 16px;
+        line-height: 1.2;
+      }
+    }
+    .project-rail { display: contents; }
+    @media (max-width: 760px) {
+      .project-slideshow, .project-slideshow.is-landscape {
+        top: 50%; width: calc(100vw - 40px);
+        height: min(calc((100vw - 40px) * 0.833333 / 0.8032), calc(100svh - 148px));
+        aspect-ratio: auto; transform: translate(-50%, -50%); touch-action: pan-x pan-y pinch-zoom;
+      }
+      .project-rail { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x pan-y pinch-zoom; }
+      .project-rail::-webkit-scrollbar { display: none; }
+      .project-rail .project-slide { flex: 0 0 100%; min-width: 0; height: 100%; object-fit: contain; scroll-snap-align: center; scroll-snap-stop: always; }
+      .project-slideshow .slide-control { display: none; }
+    }
+  </style>
+</head>
+
+<body class="has-entered">
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <div class="landing is-hidden" id="landing" aria-label="Enter Studio Millership">
+    <img class="landing-logo" src="SM_LOGO.png" alt="Studio Millership">
+  </div>
+
+  <div class="site">
+    <div class="page" id="page">
+      <nav class="site-menu" aria-label="Studio navigation">
+        <a class="home-link" id="homeLink" href="/#work" aria-label="Home">
+          <span class="menu-square" aria-hidden="true"></span>
+        </a>
+        <div class="navigation-backdrop" id="menuBackdrop" hidden></div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open studio menu" aria-expanded="false" aria-controls="menuLinks">
+          <span class="menu-circle" aria-hidden="true"></span>
+          <span class="menu-arrow" aria-hidden="true"></span>
+        </button>
+        <div class="menu-links" id="menuLinks" hidden>
+          <div class="works-menu">
+            <h2 class="navigation-heading"><button class="works-toggle" id="worksToggle" type="button" aria-expanded="false" aria-controls="worksList">Works</button></h2>
+            <ul class="works-list" id="worksList" hidden>
+              <li><a href="/bendix.html">Bendix</a></li>
+              <li><a href="/apex.html">Apex</a></li>
+              <li><a href="/wickside.html">Wickside</a></li>
+              <li><a href="/london-flagship.html">London Flagship</a></li>
+              <li>The Lark</li>
+              <li><a href="/neptune.html" aria-current="page">Neptune</a></li>
+              <li>Crown Works</li>
+            </ul>
+          </div>
+          <button id="aboutButton" type="button">About</button>
+          <button id="servicesButton" type="button" disabled>Services</button>
+          <button id="contactButton" type="button">Contact</button>
+          <span class="works-fragments">Fragments</span>
+        </div>
+      </nav>
+      <main aria-label="Neptune project images" class="project-stage">
+        <nav class="project-links" aria-label="Project navigation">
+          <button id="projectTextButton" type="button" aria-controls="projectTextPanel" aria-haspopup="dialog">Text</button>
+        </nav>
+        <p class="project-counter" id="projectCounter" aria-hidden="true"></p>
+        <div class="project-slideshow" aria-roledescription="carousel" aria-label="Neptune slideshow">
+          <div class="project-rail" id="projectRail" data-lenis-prevent>
+          <img id="projectImage" class="project-slide" data-image-type="A" src="assets/optimized/07_1_SM_NP_D2-2000.jpg" srcset="assets/optimized/07_1_SM_NP_D2-960.jpg 1x, assets/optimized/07_1_SM_NP_D2-2000.jpg 2x" width="1609" height="2000" alt="Dining and workspace interior with curved timber screening and a desk beside the window." decoding="async" fetchpriority="high">
+          <img class="project-slide" data-image-type="A" src="assets/optimized/07_2_SM_NP_C-2000.jpg" srcset="assets/optimized/07_2_SM_NP_C-960.jpg 1x, assets/optimized/07_2_SM_NP_C-2000.jpg 2x" width="1609" height="2000" alt="Lounge with curved upholstered seating, a low coffee table and full-height curtains." decoding="async" loading="lazy" hidden>
+          </div>
+          <button class="slide-control slide-previous" id="previousSlide" type="button" aria-label="Previous image"></button>
+          <button class="slide-control slide-next" id="nextSlide" type="button" aria-label="Next image"></button>
+          <span class="visually-hidden" id="slideStatus" role="status" aria-live="polite">Image 1 of 2</span>
+        </div>
+      </main>
+
+      <section class="about-panel" id="projectTextPanel" aria-label="About Neptune" role="dialog" aria-modal="true" data-lenis-prevent hidden>
+        <button class="panel-close" type="button">Close</button>
+        <div class="about-copy">
+          <h1 class="project-title">Neptune</h1>
+        </div>
+      </section>
+
+      <section class="about-panel" id="aboutPanel" aria-label="About Studio Millership" role="dialog" aria-modal="true" data-lenis-prevent hidden>
+        <button class="panel-close" type="button">Close</button>
+        <div class="about-copy">
+          <p>
+            Studio Millership designs interiors and furniture for luxury residential, hospitality and retail spaces. Our approach is grounded in architectural thinking, and we operate in the evershifting space between permanence and change.
+          </p>
+
+          <p>
+            We layer atmosphere, texture and theatrical detail into every project, favouring depth and emotional connection over convention. Each space is considered, expressive and distinctly unordinary.
+          </p>
+        </div>
+        <nav class="panel-social" aria-label="Studio social links">
+          <a href="https://uk.linkedin.com/company/studio-millership" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/studiomillership/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </nav>
+      </section>
+
+      <section class="contact-panel" id="contactPanel" aria-label="Contact Studio Millership" role="dialog" aria-modal="true" data-lenis-prevent hidden>
+        <button class="panel-close" type="button">Close</button>
+        <div class="contact-copy">
+          <p class="contact-enquiry">
+            If you have a project you&rsquo;d like to discuss, or any other enquiries, please get in touch.
+          </p>
+          <p>
+            Studio Millership<br>
+            42 Theobalds Road<br>
+            London<br>
+            WC 1X 8NW
+          </p>
+
+          <p>
+            <a href="tel:+447903444908">+44 (0) 790 3444 908</a>
+          </p>
+
+          <p>
+            <a href="mailto:hello@studiomillership.com">hello@studiomillership.com</a>
+          </p>
+
+        </div>
+        <nav class="panel-social" aria-label="Studio social links">
+          <a href="https://uk.linkedin.com/company/studio-millership" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/studiomillership/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </nav>
+      </section>
+    </div>
+  </div>
+
+  <script id="smoothScrollLibrary" async src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script>
+    const landing = document.getElementById("landing");
+    const page = document.getElementById("page");
+    const menuToggle = document.getElementById("menuToggle");
+    const worksToggle = document.getElementById("worksToggle");
+    const menuLinks = document.getElementById("menuLinks");
+    const worksList = document.getElementById("worksList");
+    const worksMenu = worksToggle.closest(".works-menu");
+    const aboutPanel = document.getElementById("aboutPanel");
+    const contactPanel = document.getElementById("contactPanel");
+    const projectTextPanel = document.getElementById("projectTextPanel");
+    const panels = [aboutPanel, contactPanel, projectTextPanel];
+    const cursorDot = document.getElementById("cursorDot");
+    let panelOpener = null;
+    let smoothScroll = null;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const initialiseSmoothScroll = () => {
+      smoothScroll?.destroy();
+      smoothScroll = null;
+      if (reducedMotion.matches || !window.Lenis || document.body.classList.contains("is-entering")) return;
+      smoothScroll = new Lenis({
+        autoRaf: true,
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false
+      });
+      if (!landing.classList.contains("is-hidden") || panels.some((panel) => !panel.hidden)) {
+        smoothScroll.stop();
+      }
+      if (document.body.classList.contains("is-navigation-open")) smoothScroll.stop();
+    };
+    document.getElementById("smoothScrollLibrary").addEventListener("load", initialiseSmoothScroll);
+    reducedMotion.addEventListener("change", initialiseSmoothScroll);
+    initialiseSmoothScroll();
+
+    const setWorksOpen = (expanded) => {
+      worksToggle.setAttribute("aria-expanded", String(expanded));
+      worksMenu.classList.toggle("is-open", expanded);
+      worksList.hidden = !expanded;
+    };
+    const setMenuOpen = (expanded, restoreFocus = true) => {
+      menuToggle.setAttribute("aria-expanded", String(expanded));
+      menuToggle.setAttribute("aria-label", expanded ? "Close studio menu" : "Open studio menu");
+      menuLinks.hidden = !expanded;
+      document.getElementById("menuBackdrop").hidden = !expanded;
+      document.body.classList.toggle("is-navigation-open", expanded);
+      document.querySelector("main").inert = expanded || document.body.classList.contains("is-panel-open");
+      document.querySelectorAll(".project-links, .project-counter").forEach((item) => { item.inert = expanded; });
+      if (expanded) {
+        smoothScroll?.stop();
+      } else {
+        setWorksOpen(false);
+        if (!document.body.classList.contains("is-panel-open")) smoothScroll?.start();
+        if (restoreFocus) menuToggle.focus({ preventScroll: true });
+      }
+    };
+    const toggleMenu = () => setMenuOpen(menuLinks.hidden);
+    menuToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleMenu();
+    });
+    menuLinks.addEventListener("click", (event) => {
+      if (event.target.closest("button, a")) event.stopPropagation();
+    });
+    document.addEventListener("click", (event) => {
+      if (menuLinks.hidden || event.target.closest("#menuToggle")) return;
+      if (event.target.closest("#homeLink")) {
+        setMenuOpen(false, false);
+        return;
+      }
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      setMenuOpen(false);
+    });
+    worksToggle.addEventListener("click", () => {
+      setWorksOpen(worksToggle.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (menuLinks.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setMenuOpen(false);
+      }
+      if (event.key === "Tab") {
+        const controls = [document.getElementById("homeLink"), menuToggle, ...menuLinks.querySelectorAll("button:not(:disabled), a[href]")].filter((item) => !item.closest("[hidden]"));
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault(); first.focus();
+        }
+      }
+    });
+
+    const openPanel = (panel, opener) => {
+      if (!menuLinks.hidden) setMenuOpen(false, false);
+      smoothScroll?.stop();
+      panelOpener = opener === document.getElementById("projectTextButton") ? opener : menuToggle;
+      panel.hidden = false;
+      document.body.classList.add("is-panel-open");
+      document.querySelector("main").inert = true;
+
+      panel.querySelector(".panel-close").focus();
+    };
+    const closePanels = () => {
+      panels.forEach((panel) => { panel.hidden = true; });
+      document.body.classList.remove("is-panel-open");
+      document.querySelector("main").inert = false;
+
+      panelOpener?.focus();
+      smoothScroll?.start();
+    };
+    document.getElementById("aboutButton").addEventListener("click", (event) => openPanel(aboutPanel, event.currentTarget));
+    document.getElementById("contactButton").addEventListener("click", (event) => openPanel(contactPanel, event.currentTarget));
+    document.getElementById("projectTextButton").addEventListener("click", (event) => openPanel(projectTextPanel, event.currentTarget));
+    document.querySelectorAll(".panel-close").forEach((button) => button.addEventListener("click", closePanels));
+    document.addEventListener("keydown", (event) => {
+      const panel = panels.find((item) => !item.hidden);
+      if (event.key === "Escape") {
+        setWorksOpen(false);
+        if (panel) closePanels();
+        else if (!menuLinks.hidden) toggleMenu();
+      }
+      if (event.key === "Tab" && panel) {
+        const controls = [document.getElementById("homeLink"), ...panel.querySelectorAll("button, a")].filter((item) => item.getClientRects().length > 0);
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    page.inert = false;
+    landing.tabIndex = 0;
+    landing.setAttribute("role", "button");
+    let enteringSite = false;
+    const enterSite = () => {
+      if (enteringSite) return;
+      enteringSite = true;
+      landing.inert = true;
+      smoothScroll?.destroy();
+      smoothScroll = null;
+      document.body.classList.add("is-entering");
+      // Native animation also works before the optional scroll library loads.
+      const finishEntry = () => {
+        landing.classList.add("is-hidden");
+        window.scrollTo(0, 0);
+        page.inert = false;
+        document.body.classList.remove("is-entering");
+        document.body.classList.add("has-entered");
+        initialiseSmoothScroll();
+        smoothScroll?.resize();
+        smoothScroll?.scrollTo(0, { immediate: true, force: true });
+        smoothScroll?.start();
+        menuToggle.focus({ preventScroll: true });
+      };
+      if (reducedMotion.matches) {
+        finishEntry();
+        return;
+      }
+      const startedAt = performance.now();
+      const scrollIntoHomepage = (now) => {
+        const progress = Math.min((now - startedAt) / 1200, 1);
+        const eased = progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+        window.scrollTo(0, landing.offsetHeight * eased);
+        if (progress < 1) requestAnimationFrame(scrollIntoHomepage);
+        else finishEntry();
+      };
+      requestAnimationFrame(scrollIntoHomepage);
+    };
+    landing.addEventListener("click", enterSite);
+    landing.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        enterSite();
+      }
+    });
+
+    const projectSlideElements = Array.from(document.querySelectorAll(".project-slide"));
+    const projectRail = document.getElementById("projectRail");
+    const mobileCarousel = window.matchMedia("(max-width: 760px)");
+    const slideshow = projectRail.parentElement;
+    const projectSlides = projectSlideElements.map((image) => image.getAttribute("src"));
+    let projectSlideIndex = 0;
+    let requestedSlideIndex = 0;
+    let slideRequest = 0;
+    let projectImage = projectSlideElements[0];
+    // Decode offscreen so the image and its frame can change in the same paint.
+    const decodedSlides = new Map();
+    const prepareSlide = (src) => {
+      if (!decodedSlides.has(src)) {
+        const image = projectSlideElements[projectSlides.indexOf(src)];
+        image.loading = "eager";
+        const ready = image.decode().then(() => image).catch((error) => {
+          decodedSlides.delete(src);
+          throw error;
+        });
+        decodedSlides.set(src, ready);
+      }
+      return decodedSlides.get(src);
+    };
+    const prepareNeighbours = () => {
+      [-1, 1].forEach((direction) => {
+        const index = (projectSlideIndex + direction + projectSlides.length) % projectSlides.length;
+        prepareSlide(projectSlides[index]).catch(() => {});
+      });
+    };
+    const updateProjectCounter = () => {
+      document.getElementById("projectCounter").textContent = (projectSlideIndex + 1) + "/" + projectSlides.length;
+      document.getElementById("slideStatus").textContent = "Image " + (projectSlideIndex + 1) + " of " + projectSlides.length;
+    };
+    const changeProjectSlide = async (direction) => {
+      requestedSlideIndex = (requestedSlideIndex + direction + projectSlides.length) % projectSlides.length;
+      const targetIndex = requestedSlideIndex;
+      const request = ++slideRequest;
+      let decodedImage;
+      try {
+        decodedImage = await prepareSlide(projectSlides[targetIndex]);
+      } catch {
+        if (request === slideRequest) requestedSlideIndex = projectSlideIndex;
+        return;
+      }
+      if (request !== slideRequest) return;
+      projectSlideIndex = targetIndex;
+      projectImage.hidden = true;
+      projectImage = decodedImage;
+      projectImage.hidden = false;
+      slideshow.classList.toggle("is-landscape", projectImage.dataset.imageType === "H");
+      if (mobileCarousel.matches) {
+        projectSlideElements.forEach((image) => { image.hidden = false; });
+        projectRail.scrollTo({ left: targetIndex * projectRail.clientWidth, behavior: reducedMotion.matches || Math.abs(projectRail.scrollLeft / projectRail.clientWidth - targetIndex) > 1.5 ? "instant" : "smooth" });
+      }
+      updateProjectCounter();
+      prepareNeighbours();
+    };
+    updateProjectCounter();
+    prepareNeighbours();
+    let scrollSettleTimer;
+    const syncCarouselLayout = () => {
+      clearTimeout(scrollSettleTimer);
+      projectSlideElements.forEach((image, index) => { image.hidden = !mobileCarousel.matches && index !== projectSlideIndex; });
+      if (mobileCarousel.matches) projectRail.scrollTo({ left: projectSlideIndex * projectRail.clientWidth, behavior: "instant" });
+    };
+    syncCarouselLayout();
+    mobileCarousel.addEventListener("change", syncCarouselLayout);
+    window.addEventListener("resize", syncCarouselLayout);
+    projectRail.addEventListener("scroll", () => {
+      if (!mobileCarousel.matches) return;
+      suppressSlideClickUntil = performance.now() + 500;
+      clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = setTimeout(() => {
+        if (!mobileCarousel.matches || !projectRail.clientWidth) return;
+        const index = Math.max(0, Math.min(projectSlides.length - 1, Math.round(projectRail.scrollLeft / projectRail.clientWidth)));
+        projectSlideIndex = requestedSlideIndex = index;
+        ++slideRequest;
+        projectImage = projectSlideElements[index];
+        slideshow.classList.toggle("is-landscape", projectImage.dataset.imageType === "H");
+        updateProjectCounter();
+        prepareNeighbours();
+      }, 120);
+    }, { passive: true });
+    let touchStart = null;
+    let suppressSlideClickUntil = 0;
+    slideshow.addEventListener("touchstart", (event) => {
+      touchStart = event.touches.length === 1
+        ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+        : null;
+    }, { passive: true });
+    slideshow.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
+    slideshow.addEventListener("touchend", (event) => {
+      if (!touchStart || event.touches.length || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - touchStart.x;
+      const dy = event.changedTouches[0].clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.3) return;
+      suppressSlideClickUntil = performance.now() + 500;
+      if (!mobileCarousel.matches) changeProjectSlide(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    slideshow.addEventListener("click", (event) => {
+      if (performance.now() < suppressSlideClickUntil) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    projectRail.addEventListener("click", (event) => {
+      if (!mobileCarousel.matches || performance.now() < suppressSlideClickUntil) return;
+      const bounds = projectRail.getBoundingClientRect();
+      changeProjectSlide(event.clientX < bounds.left + bounds.width / 2 ? -1 : 1);
+    });
+    document.getElementById("previousSlide").addEventListener("click", () => changeProjectSlide(-1));
+    document.getElementById("nextSlide").addEventListener("click", () => changeProjectSlide(1));
+    document.addEventListener("keydown", (event) => {
+      if (!menuLinks.hidden || panels.some((panel) => !panel.hidden)) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        changeProjectSlide(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+
+    // Follow the actual input, including mice connected to touch-enabled PCs.
+    {
+      let lastTouchInput = -Infinity;
+      const hideCustomCursor = () => document.body.classList.remove("has-custom-cursor");
+      const isMouseClick = (event) => event.detail !== 0 &&
+        (!event.pointerType || event.pointerType === "mouse") &&
+        !event.sourceCapabilities?.firesTouchEvents &&
+        performance.now() - lastTouchInput > 700;
+      window.addEventListener("touchstart", () => {
+        lastTouchInput = performance.now();
+        hideCustomCursor();
+      }, { passive: true });
+      window.addEventListener("blur", hideCustomCursor);
+      document.documentElement.addEventListener("mouseleave", hideCustomCursor);
+      let cursorX = 0;
+      let cursorY = 0;
+      let cursorFrame = 0;
+      const updateProjectCursor = () => {
+        cursorFrame = 0;
+        cursorDot.style.left = cursorX + "px";
+        cursorDot.style.top = cursorY + "px";
+        cursorDot.dataset.direction = cursorX < window.innerWidth / 2 ? "left" : "right";
+        const hovered = document.elementFromPoint(cursorX, cursorY);
+        const clickable = hovered?.closest('a[href], button, input, select, textarea, summary');
+        cursorDot.classList.toggle("is-clickable", Boolean(clickable && !clickable.classList.contains("slide-control")));
+        cursorDot.style.setProperty("--cursor-size", document.querySelector(".menu-square").getBoundingClientRect().width + "px");
+      };
+      const scheduleProjectCursor = () => {
+        if (!cursorFrame) cursorFrame = requestAnimationFrame(updateProjectCursor);
+      };
+      const trackMouse = (event) => {
+        if ((event.pointerType && event.pointerType !== "mouse") || event.sourceCapabilities?.firesTouchEvents) {
+          hideCustomCursor();
+          return;
+        }
+        if (!event.pointerType && performance.now() - lastTouchInput < 700) return;
+        lastTouchInput = -Infinity;
+        cursorX = event.clientX;
+        cursorY = event.clientY;
+        cursorDot.style.left = cursorX + "px";
+        cursorDot.style.top = cursorY + "px";
+        document.body.classList.add("has-custom-cursor");
+        scheduleProjectCursor();
+      };
+      window.addEventListener("mousemove", trackMouse, { passive: true });
+      if ("PointerEvent" in window) {
+        window.addEventListener("pointermove", trackMouse, { passive: true });
+        window.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "mouse") trackMouse(event);
+        }, { passive: true });
+      }
+      window.addEventListener("resize", scheduleProjectCursor);
+      new MutationObserver(scheduleProjectCursor).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      document.addEventListener("click", (event) => {
+        if (!isMouseClick(event) || !menuLinks.hidden) return;
+        if (mobileCarousel.matches && event.target.closest("#projectRail")) return;
+        if (panels.some((panel) => !panel.hidden)) return;
+        if (event.target.closest('a, button, nav, [role="dialog"]')) return;
+        if (window.getSelection()?.toString()) return;
+        changeProjectSlide(event.clientX < window.innerWidth / 2 ? -1 : 1);
+      });
+    }
+  </script>
+</body>
+</html>
