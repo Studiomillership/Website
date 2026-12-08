@@ -231,6 +231,16 @@
       max-width: 1240px;
     }
     .about-copy p { margin: 0 0 1.35em; }
+    .services-copy { max-width: none; }
+    .services-copy h2 { margin: 0; font: inherit; color: #3d3d35; }
+    .services-copy p { color: rgb(150, 150, 150); }
+    .services-copy p:last-child { margin-bottom: 0; }
+    .services-sectors {
+      max-width: none;
+      margin-top: auto;
+      padding-top: 3.2em;
+      color: #3d3d35;
+    }
     .contact-copy p { margin: 0 0 2em; }
     .about-panel, .contact-panel { display: flex; flex-direction: column; }
     .panel-close { flex-shrink: 0; }
@@ -381,13 +391,13 @@
     body.is-navigation-open main, body.is-navigation-open .project-links, body.is-navigation-open .project-counter { visibility: hidden; }
     body.is-panel-open .menu-toggle { visibility: hidden; }
     .works-toggle:focus:not(:focus-visible) { outline: none; }
-    body:has(#aboutPanel:not([hidden]), #contactPanel:not([hidden]), #projectTextPanel:not([hidden])) .home-link { display: none; }
+    body:has(#aboutPanel:not([hidden]), #contactPanel:not([hidden]), #servicesPanel:not([hidden]), #projectTextPanel:not([hidden])) .home-link { display: none; }
     @media (max-width: 760px) {
       .menu-arrow { width: 22px; height: 22px; }
       .menu-links { top: calc(var(--page-edge-y) + 64px); font-size: 22px; }
       .works-fragments { font-size: 22px; }
       .project-links, .project-counter { font-size: 22px; }
-      #aboutPanel .panel-close, #contactPanel .panel-close, #projectTextPanel .panel-close {
+      #aboutPanel .panel-close, #contactPanel .panel-close, #servicesPanel .panel-close, #projectTextPanel .panel-close {
         display: flex;
         align-items: flex-start;
         min-height: 44px;
@@ -442,7 +452,7 @@
             </ul>
           </div>
           <button id="aboutButton" type="button">About</button>
-          <button id="servicesButton" type="button" disabled>Services</button>
+          <button id="servicesButton" type="button" aria-controls="servicesPanel" aria-haspopup="dialog">Services</button>
           <button id="contactButton" type="button">Contact</button>
           <span class="works-fragments">Fragments</span>
         </div>
@@ -502,6 +512,25 @@
         </nav>
       </section>
 
+      <section class="about-panel" id="servicesPanel" aria-label="Services" role="dialog" aria-modal="true" data-lenis-prevent hidden>
+        <button class="panel-close" type="button">Close</button>
+        <div class="about-copy services-copy">
+          <h2>Interior Design</h2>
+          <p>Concept development, spatial planning, materiality, lighting and bespoke joinery.</p>
+          <h2>Furniture &amp; Objects</h2>
+          <p>Bespoke furniture design, specification and procurement.</p>
+          <h2>Creative Direction &amp; Styling</h2>
+          <p>Visual identity, graphics, wayfinding, artwork curation and styling.</p>
+          <h2>Strategy &amp; Consultancy</h2>
+          <p>Project appraisal, feasibility, spatial strategy and development of the design brief.</p>
+          <h2>Architecture &amp; Delivery</h2>
+          <p>Our in-house architects bring extensive experience in technical design, construction and the delivery of complex projects, ensuring creative ambition is matched by technical rigour.</p>
+          <h2>Design Guardianship</h2>
+          <p>Overseeing every layer of a project from conception through to completion, maintaining the integrity of the original design vision.</p>
+        </div>
+        <div class="about-copy services-sectors">Hospitality, Retail, Workplace, Living (Build To Rent, PBSA, Later Living &amp; Private Residential)</div>
+      </section>
+
       <section class="contact-panel" id="contactPanel" aria-label="Contact Studio Millership" role="dialog" aria-modal="true" data-lenis-prevent hidden>
         <button class="panel-close" type="button">Close</button>
         <div class="contact-copy">
@@ -543,8 +572,9 @@
     const worksMenu = worksToggle.closest(".works-menu");
     const aboutPanel = document.getElementById("aboutPanel");
     const contactPanel = document.getElementById("contactPanel");
+    const servicesPanel = document.getElementById("servicesPanel");
     const projectTextPanel = document.getElementById("projectTextPanel");
-    const panels = [aboutPanel, contactPanel, projectTextPanel];
+    const panels = [aboutPanel, contactPanel, servicesPanel, projectTextPanel];
     const cursorDot = document.getElementById("cursorDot");
     let panelOpener = null;
     let smoothScroll = null;
@@ -649,6 +679,7 @@
     };
     document.getElementById("aboutButton").addEventListener("click", (event) => openPanel(aboutPanel, event.currentTarget));
     document.getElementById("contactButton").addEventListener("click", (event) => openPanel(contactPanel, event.currentTarget));
+    document.getElementById("servicesButton").addEventListener("click", (event) => openPanel(servicesPanel, event.currentTarget));
     document.getElementById("projectTextButton").addEventListener("click", (event) => openPanel(projectTextPanel, event.currentTarget));
     document.querySelectorAll(".panel-close").forEach((button) => button.addEventListener("click", closePanels));
     document.addEventListener("keydown", (event) => {
